@@ -81,6 +81,19 @@ Then log out and back in, and verify with `getent passwd "$USER"`.
 `~/.config/environment.d/95-terminal.conf` pins `TERMINAL=foot`; the older
 `90-dms.conf` still says kitty, and the later file wins.
 
+## Night light
+
+Gammastep uses the Wayland backend, 6500K during the day, and 3500K at night.
+`~/.config/gammastep/config.ini` sets Ulaanbaatar's coordinates (47.90, 106.88)
+with the manual location provider, so scheduling does not depend on GeoClue.
+Hyprland starts it at login. Start it for the current session with:
+
+```sh
+systemctl --user start gammastep
+```
+
+`gammastep -p` prints the scheduled temperature without changing the display.
+
 ## Waybar
 
 The live `~/.config/waybar` is a symlink into the ML4W tree. `assets/waybar`
