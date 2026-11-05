@@ -8,9 +8,9 @@ if command -v pacman >/dev/null 2>&1; then
 fi
 
 if command -v yay >/dev/null 2>&1; then
-    yay -S --needed - < pacman-aur.txt
+    xargs -r yay -S --needed < pacman-aur.txt
 elif command -v paru >/dev/null 2>&1; then
-    paru -S --needed - < pacman-aur.txt
+    xargs -r paru -S --needed < pacman-aur.txt
 fi
 
 if command -v flatpak >/dev/null 2>&1 && [ -s flatpak-apps.txt ]; then
