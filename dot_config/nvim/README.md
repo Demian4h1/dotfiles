@@ -3,6 +3,22 @@
 Modular Neovim 0.12 configuration themed from Caelestia's live palette
 (`~/.local/state/caelestia/scheme.json`).
 
+## Install
+
+Clone this repository directly into the Neovim config directory:
+
+```sh
+git clone git@github.com:Demian4h1/nvim.git ~/.config/nvim
+nvim
+```
+
+On first start, `lazy.nvim` bootstraps itself and installs the plugin revisions
+pinned in `lazy-lock.json`. Use `:Lazy restore` after updating the lockfile on
+another machine.
+
+The repository is private. It expects the editor dependencies listed at the
+bottom of this file; language servers are installed separately with `:Mason`.
+
 ## Layout
 
 ```

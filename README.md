@@ -10,7 +10,9 @@ machine. This is a curated configuration repo, not a full desktop installer.
 - Caelestia user config, themes, preset, lock theme, and desktop tools:
   `~/.config/caelestia`
 - Desktop tool implementations: `~/.local/share/caelestia/desktop-tools`
-- Neovim: `~/.config/nvim` (including `lazy-lock.json`)
+- Neovim: `~/.config/nvim` (including `lazy-lock.json`). The standalone private
+  repo is https://github.com/Demian4h1/nvim; commit editor changes there first,
+  then run `chezmoi add ~/.config/nvim` to refresh this backup copy.
 - Terminal and prompt: `~/.config/foot`, `~/.config/starship.toml`
 - User scripts: `~/.local/bin` (only the hand-written wrappers)
 - Desktop integration: GTK/Qt/fontconfig/fuzzel/gammastep/MIME defaults,

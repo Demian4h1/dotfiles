@@ -1,0 +1,10 @@
+# Editor swap, backup, and tag files.
+*.swp
+*.swo
+*~
+.netrwhist
+tags
+
+# Local tooling overrides; not part of the portable config.
+.luarc.json
+.DS_Store
