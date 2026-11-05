@@ -41,3 +41,14 @@ dependency.
 
 The `vscode` entry in `Brewfile` is the Caelestia VSCode integration and is
 optional.
+
+## Standalone tools not in the package lists
+
+- `chezmoi` — installed at `~/.local/bin/chezmoi` by the official installer;
+  `sudo pacman -S chezmoi` is the simpler restore path.
+- `delta` — installed at `~/.local/bin/delta`; restore with
+  `scripts/install-delta.sh`.
+- `gh` — currently the standalone binary at `~/.local/bin/gh`, not the pacman
+  `github-cli` package. Install `github-cli` or keep the standalone binary, and
+  adjust the credential-helper path in `.gitconfig` if it moves.
+- `ghostty` — not installed; `foot` remains the desktop default.
