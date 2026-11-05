@@ -1,0 +1,22 @@
+{
+    "theme": {
+        "colorScheme": "~/.config/qtengine/caelestia.colors",
+        "iconTheme": "Papirus-Dark",
+        "style": "Darkly",
+        "font": {
+            "family": "Noto Sans",
+            "size": 10,
+            "weight": -1
+        },
+        "fontFixed": {
+            "family": "JetBrainsMono Nerd Font",
+            "size": 11,
+            "weight": -1
+        }
+    },
+    "misc": {
+        "menusHaveIcons": true,
+        "singleClickActivate": false,
+        "shortcutsForContextMenus": true
+    }
+}

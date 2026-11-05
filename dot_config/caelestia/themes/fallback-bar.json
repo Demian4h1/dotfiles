@@ -1,0 +1,38 @@
+[
+  {
+    "excludedPresent": false,
+    "excluded": null,
+    "border": {
+      "thickness": {
+        "present": true,
+        "value": 4
+      },
+      "rounding": {
+        "present": true,
+        "value": 14
+      },
+      "smoothing": {
+        "present": true,
+        "value": 12
+      }
+    }
+  },
+  {
+    "excludedPresent": false,
+    "excluded": null,
+    "border": {
+      "thickness": {
+        "present": true,
+        "value": 4
+      },
+      "rounding": {
+        "present": true,
+        "value": 14
+      },
+      "smoothing": {
+        "present": true,
+        "value": 12
+      }
+    }
+  }
+]

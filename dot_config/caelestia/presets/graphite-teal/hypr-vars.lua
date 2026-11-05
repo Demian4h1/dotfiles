@@ -1,0 +1,23 @@
+-- Graphite + teal: local appearance overrides, kept across Caelestia updates.
+return {
+    browser = "zen-browser",
+    kbBrowser = "SUPER + B",
+    editor = os.getenv("HOME") .. "/.local/bin/nvim-desktop",
+    windowOpacity = 1.0,
+    windowRounding = 0,
+    windowBorderSize = 1,
+    windowGapsIn = 5,
+    windowGapsOut = 0,
+    singleWindowGapsOut = 0,
+    workspaceGaps = 12,
+    activeWindowBorderColour = "rgba(9bd0cc55)",
+    inactiveWindowBorderColour = "rgba(59616833)",
+    shadowEnabled = false,
+    shadowRange = 10,
+    shadowRenderPower = 3,
+    shadowColour = "rgba(00000022)",
+    blurSize = 4,
+    blurPasses = 1,
+    blurPopups = false,
+    blurInputMethods = false,
+}

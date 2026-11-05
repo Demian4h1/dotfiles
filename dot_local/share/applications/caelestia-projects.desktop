@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Projects
+Comment=Find a project and open it in Neovim
+Exec=/home/m1000/.local/bin/desktop-projects
+Icon=folder
+Terminal=false
+Type=Application
+Categories=Utility;
+Keywords=Projects;Neovim;Code;
+StartupNotify=false

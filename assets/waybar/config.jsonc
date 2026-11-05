@@ -1,0 +1,215 @@
+{
+    "name": "clean-desktop",
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "margin": 0,
+    "spacing": 4,
+    "exclusive": true,
+    "passthrough": false,
+    "fixed-center": true,
+    "reload_style_on_change": true,
+    "modules-left": [
+        "custom/launcher",
+        "group/workspaces"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "custom/system",
+        "pulseaudio",
+        "network",
+        "bluetooth",
+        "hyprland/language",
+        "battery",
+        "custom/themes",
+        "tray",
+        "custom/power"
+    ],
+    "custom/launcher": {
+        "format": "󰣇",
+        "tooltip-format": "Applications · Super\nRight-click: quick settings",
+        "on-click": "caelestia shell drawers toggle launcher",
+        "on-click-right": "caelestia shell drawers toggle utilities"
+    },
+    "clock": {
+        "format": "{:%H:%M}",
+        "tooltip-format": "{:%A, %d %B %Y}",
+        "on-click": "caelestia shell drawers toggle dashboard",
+        "on-click-right": "caelestia shell drawers toggle utilities"
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 muted",
+        "format-icons": {
+            "default": [
+                "󰕿",
+                "󰖀",
+                "󰕾"
+            ]
+        },
+        "scroll-step": 2,
+        "on-click": "pwvucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip-format": "{desc} · {volume}%"
+    },
+    "network": {
+        "format-wifi": "󰤨",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤭",
+        "tooltip-format-wifi": "{essid} · {signalStrength}%\n{ipaddr}",
+        "tooltip-format-ethernet": "Ethernet · {ipaddr}",
+        "tooltip-format-disconnected": "Network disconnected",
+        "on-click": "nm-connection-editor"
+    },
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "format-connected": "󰂱",
+        "tooltip-format": "Bluetooth · {status}",
+        "tooltip-format-connected": "Bluetooth · {num_connections} connected",
+        "on-click": "blueman-manager"
+    },
+    "hyprland/language": {
+        "format": "{}",
+        "format-en": "",
+        "format-mn": "MN",
+        "tooltip": false
+    },
+    "battery": {
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "AC {capacity}%",
+        "format-full": "{icon} {capacity}%",
+        "format-icons": [
+            "󰁺",
+            "󰁻",
+            "󰁼",
+            "󰁽",
+            "󰁾",
+            "󰁿",
+            "󰂀",
+            "󰂁",
+            "󰂂",
+            "󰁹"
+        ],
+        "states": {
+            "warning": 20,
+            "critical": 10
+        },
+        "interval": 30,
+        "tooltip-format": "Battery · {capacity}% · {timeTo}"
+    },
+    "custom/themes": {
+        "format": "󰏘",
+        "tooltip-format": "Desktop themes · Super+Shift+T\nRight-click: next theme",
+        "on-click": "/home/m1000/.local/bin/desktop-theme",
+        "on-click-right": "/home/m1000/.local/bin/desktop-theme --next"
+    },
+    "tray": {
+        "icon-size": 14,
+        "spacing": 6
+    },
+    "custom/power": {
+        "format": "󰐥",
+        "tooltip-format": "Power / session menu",
+        "on-click": "caelestia shell drawers toggle session"
+    },
+    "group/workspaces": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/ws1",
+            "custom/ws2",
+            "custom/ws3",
+            "custom/ws4",
+            "custom/ws5",
+            "custom/ws6",
+            "custom/ws7",
+            "custom/ws8",
+            "custom/ws9"
+        ]
+    },
+    "custom/ws1": {
+        "exec": "tail -n 1 -F /home/m1000/.local/state/caelestia/topbar/workspaces/1.jsonl",
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": false,
+        "exec-on-event": false,
+        "on-click": "/home/m1000/.local/bin/desktop-workspace 1"
+    },
+    "custom/ws2": {
+        "exec": "tail -n 1 -F /home/m1000/.local/state/caelestia/topbar/workspaces/2.jsonl",
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": false,
+        "exec-on-event": false,
+        "on-click": "/home/m1000/.local/bin/desktop-workspace 2"
+    },
+    "custom/ws3": {
+        "exec": "tail -n 1 -F /home/m1000/.local/state/caelestia/topbar/workspaces/3.jsonl",
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": false,
+        "exec-on-event": false,
+        "on-click": "/home/m1000/.local/bin/desktop-workspace 3"
+    },
+    "custom/ws4": {
+        "exec": "tail -n 1 -F /home/m1000/.local/state/caelestia/topbar/workspaces/4.jsonl",
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": false,
+        "exec-on-event": false,
+        "on-click": "/home/m1000/.local/bin/desktop-workspace 4"
+    },
+    "custom/ws5": {
+        "exec": "tail -n 1 -F /home/m1000/.local/state/caelestia/topbar/workspaces/5.jsonl",
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": false,
+        "exec-on-event": false,
+        "on-click": "/home/m1000/.local/bin/desktop-workspace 5"
+    },
+    "custom/ws6": {
+        "exec": "tail -n 1 -F /home/m1000/.local/state/caelestia/topbar/workspaces/6.jsonl",
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": false,
+        "exec-on-event": false,
+        "on-click": "/home/m1000/.local/bin/desktop-workspace 6"
+    },
+    "custom/ws7": {
+        "exec": "tail -n 1 -F /home/m1000/.local/state/caelestia/topbar/workspaces/7.jsonl",
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": false,
+        "exec-on-event": false,
+        "on-click": "/home/m1000/.local/bin/desktop-workspace 7"
+    },
+    "custom/ws8": {
+        "exec": "tail -n 1 -F /home/m1000/.local/state/caelestia/topbar/workspaces/8.jsonl",
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": false,
+        "exec-on-event": false,
+        "on-click": "/home/m1000/.local/bin/desktop-workspace 8"
+    },
+    "custom/ws9": {
+        "exec": "tail -n 1 -F /home/m1000/.local/state/caelestia/topbar/workspaces/9.jsonl",
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": false,
+        "exec-on-event": false,
+        "on-click": "/home/m1000/.local/bin/desktop-workspace 9"
+    },
+    "custom/system": {
+        "exec": "/home/m1000/.local/bin/desktop-system",
+        "return-type": "json",
+        "format": "{}",
+        "tooltip": true,
+        "exec-on-event": false,
+        "restart-interval": 5,
+        "on-click": "hyprctl eval 'require(\"utils.functions\").toggle(\"sysmon\")()'"
+    }
+}

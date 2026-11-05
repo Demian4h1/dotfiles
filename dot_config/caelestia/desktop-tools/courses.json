@@ -1,0 +1,32 @@
+{
+  "courses": [
+    {
+      "id": "web-security",
+      "label": "Веб системийн аюулгүй байдал",
+      "directory": "~/Fall_2026/Веб_системийн_аюулгүй_байдал",
+      "workspace": 6,
+      "notes": "notes.md"
+    },
+    {
+      "id": "cryptography",
+      "label": "Нууцлалын протоколууд",
+      "directory": "~/Fall_2026/Нууцлалын_протоколууд",
+      "workspace": 7,
+      "notes": "notes.md"
+    },
+    {
+      "id": "wireless-security",
+      "label": "Утасгүй сүлжээ аюулгүй байдал",
+      "directory": "~/Fall_2026/Утасгүй_сүлжээ_аюулгүй_байдал",
+      "workspace": 8,
+      "notes": "notes.md"
+    },
+    {
+      "id": "data-structures",
+      "label": "Өгөгдлийн бүтэц ба алгоритм",
+      "directory": "~/Fall_2026/Өгөгдлийн_бүтэц_ба_алгоритм",
+      "workspace": 9,
+      "notes": "notes.md"
+    }
+  ]
+}

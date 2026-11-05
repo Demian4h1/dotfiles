@@ -1,0 +1,14 @@
+{
+  "features": [
+    "project picker on Super+O",
+    "shortcut search on Super+Slash"
+  ],
+  "backup": "/home/m1000/.local/state/caelestia/minimal-backups/desktop-tools-20261101-203259",
+  "checks": {
+    "functional_cases_passed": 10,
+    "hyprland_native_verifier": "config ok (IPC socket unavailable in sandbox)",
+    "rofi_theme": "parsed successfully with -no-config -theme menu.rasi -dump-theme",
+    "desktop_entries": "desktop-file-validate passed",
+    "live_wayland_menu": "not available from agent environment"
+  }
+}

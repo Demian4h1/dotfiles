@@ -1,0 +1,7 @@
+{
+    "roots": ["~/Projects", "~/learn", "~/cp", "~/Fall_2026"],
+    "extraProjects": ["~/accendlab-native"],
+    "scanHomeProjects": true,
+    "ignoreHomeNames": ["paru", "yay"],
+    "maxDepth": 3
+}

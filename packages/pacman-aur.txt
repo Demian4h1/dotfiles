@@ -1,0 +1,17 @@
+appimagelauncher
+caelestia-cli
+caelestia-firefox-theme
+caelestia-shell
+darkly-bin
+equibop-bin
+packettracer
+paru-debug
+qt6-m3shapes-git
+qtengine
+quickshell-git
+teams-for-linux-bin
+todoist-appimage
+ttf-rubik-vf
+vscodium-bin
+vscodium-bin-marketplace
+yay-debug

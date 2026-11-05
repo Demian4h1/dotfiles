@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python3 /home/m1000/Projects/desktop-dotfiles/snapshot.py "$@"

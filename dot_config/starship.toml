@@ -1,0 +1,45 @@
+# Minimal take on Starship's Jetpack layout.
+"$schema" = "https://starship.rs/config-schema.json"
+add_newline = false
+format = "$character"
+right_format = "$directory$git_branch$git_status$cmd_duration"
+continuation_prompt = "[· ](bright-black)"
+
+[character]
+format = "$symbol "
+success_symbol = "[𒉭](red)"
+error_symbol = "[𒉭](red)"
+vimcmd_symbol = "[𒉭](red)"
+
+[directory]
+format = "[$path]($style)[$read_only]($read_only_style)"
+style = "bright-black"
+home_symbol = "~"
+truncation_length = 1
+truncation_symbol = ""
+truncate_to_repo = false
+read_only = " ro"
+substitutions = [{ from = "_", to = " " }]
+
+[git_branch]
+format = " [$branch]($style)"
+style = "bright-black"
+only_attached = true
+truncation_length = 18
+truncation_symbol = "…"
+
+[git_status]
+format = "([ $all_status$ahead_behind]($style))"
+style = "bright-black"
+conflicted = "!"
+untracked = "?"
+modified = "*"
+staged = "+"
+renamed = "~"
+deleted = "-"
+stashed = "s"
+
+[cmd_duration]
+min_time = 3000
+format = "[ $duration]($style)"
+style = "bright-black"

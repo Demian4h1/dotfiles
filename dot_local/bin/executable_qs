@@ -1,0 +1,24 @@
+#!/bin/sh
+# Route only the named Caelestia shell through its activated layout directory.
+desktop_named_config=0
+desktop_expect_config=0
+for desktop_arg do
+    if [ "$desktop_expect_config" = 1 ]; then
+        if [ "$desktop_arg" = caelestia ]; then desktop_named_config=1; fi
+        desktop_expect_config=0
+    fi
+    case "$desktop_arg" in
+        -c|--config) desktop_expect_config=1 ;;
+        --config=caelestia|-ccaelestia) desktop_named_config=1 ;;
+    esac
+done
+desktop_shell_root="$HOME/.config/caelestia/shell-root"
+desktop_shell_link="$desktop_shell_root/quickshell/caelestia"
+if [ "$desktop_named_config" = 1 ] && [ -L "$desktop_shell_link" ] &&
+   [ "$(readlink "$desktop_shell_link")" = "$HOME/.local/share/caelestia/lock-theme-shell" ]; then
+    case ":${XDG_CONFIG_DIRS:-/etc/xdg}:" in
+        *":$desktop_shell_root:"*) ;;
+        *) XDG_CONFIG_DIRS="$desktop_shell_root:${XDG_CONFIG_DIRS:-/etc/xdg}"; export XDG_CONFIG_DIRS ;;
+    esac
+fi
+exec /usr/bin/qs "$@"

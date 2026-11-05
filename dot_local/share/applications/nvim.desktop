@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Neovim
+GenericName=Code Editor
+Comment=Edit code and text in Neovim
+TryExec=/usr/bin/nvim
+Exec=/home/m1000/.local/bin/nvim-desktop %F
+Terminal=false
+Type=Application
+Icon=nvim
+Categories=Utility;TextEditor;
+Keywords=Text;Editor;Code;
+StartupNotify=false
+MimeType=text/plain;text/markdown;text/x-csrc;text/x-chdr;text/x-c++src;text/x-c++hdr;text/x-python;text/x-java;text/x-makefile;text/x-cmake;text/x-lua;text/x-go;text/rust;application/json;text/javascript;application/toml;application/yaml;application/x-ruby;

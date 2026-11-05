@@ -1,0 +1,8 @@
+tap "anomalyco/tap"
+# OpenCode V2 - the AI coding agent for the terminal
+brew "anomalyco/tap/opencode-v2", trusted: true
+vscode "soramanew.caelestia-vscode-integration"
+npm "node-gyp"
+npm "nopt"
+npm "pyright"
+npm "semver"

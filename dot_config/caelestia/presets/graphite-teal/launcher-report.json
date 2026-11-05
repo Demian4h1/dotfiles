@@ -1,0 +1,13 @@
+{
+  "validation": "passed",
+  "target": "Super app launcher",
+  "settings": {
+    "maxShown": 5,
+    "maxWallpapers": 5,
+    "itemWidth": 440,
+    "itemHeight": 52,
+    "wallpaperWidth": 240,
+    "wallpaperHeight": 150,
+    "fuzzy": false
+  }
+}

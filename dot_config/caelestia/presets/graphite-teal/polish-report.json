@@ -1,0 +1,19 @@
+{
+  "caelestia_schema": "passed",
+  "hyprland_config": "passed",
+  "neovim_theme": "passed (independent of existing Mason startup task)",
+  "desktop_entry": "passed",
+  "mime_defaults": "Neovim for text/code; Zen HTML association retained",
+  "fonts": "Noto Sans UI; JetBrainsMono Nerd Font monospace",
+  "wallpaper": "original retained",
+  "power_button": "enabled",
+  "pending": [
+    "Run refresh-desktop.sh on the desktop",
+    "Restart Zen and Neovim"
+  ],
+  "browser_shortcuts": [
+    "Super+B"
+  ],
+  "browser_command": "zen-browser",
+  "browser_default": "zen.desktop (verified for HTTP, HTTPS, and HTML)"
+}

@@ -1,0 +1,5 @@
+# Interactive bash hands off to fish, so terminals and SSH logins agree while
+# the passwd entry still uses bash. Non-interactive bash stays POSIX.
+if [[ $- == *i* ]] && command -v fish >/dev/null 2>&1; then
+    exec fish
+fi
