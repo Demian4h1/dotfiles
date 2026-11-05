@@ -1,9 +1,9 @@
 [credential "https://github.com"]
 	helper = 
-	helper = !/home/m1000/.local/bin/gh auth git-credential
+	helper = !{{ .chezmoi.homeDir }}/.local/bin/gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = 
-	helper = !/home/m1000/.local/bin/gh auth git-credential
+	helper = !{{ .chezmoi.homeDir }}/.local/bin/gh auth git-credential
 [core]
 	pager = delta
 [interactive]
