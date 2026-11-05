@@ -3,3 +3,4 @@ packages/
 scripts/
 assets/
 .gitignore
+.config/nvim/.git
