@@ -8,7 +8,7 @@ Modular Neovim 0.12 configuration themed from Caelestia's live palette
 Clone this repository directly into the Neovim config directory:
 
 ```sh
-git clone git@github.com:Demian4h1/nvim.git ~/.config/nvim
+git clone https://github.com/Demian4h1/nvim.git ~/.config/nvim
 nvim
 ```
 
