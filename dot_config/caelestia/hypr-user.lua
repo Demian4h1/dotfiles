@@ -22,9 +22,10 @@ hl.animation({ leaf = "fade", enabled = true, speed = 2, bezier = "minimalEase" 
 hl.animation({ leaf = "fadeLayers", enabled = true, speed = 2, bezier = "minimalEase" })
 -- END graphite-teal
 
--- Default editors for apps launched by Hyprland.
+-- Default editor and terminal for apps launched by Hyprland.
 hl.env("EDITOR", "nvim")
 hl.env("VISUAL", "nvim")
+hl.env("TERMINAL", "foot")
 
 -- BEGIN desktop-tools: on-demand project and shortcut menus.
 do
