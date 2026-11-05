@@ -5,6 +5,13 @@ for dir in $HOME/.local/bin $HOME/.bun/bin
     end
 end
 
+# Keep Homebrew available without shadowing system rg/opencode.
+if test -x /home/linuxbrew/.linuxbrew/bin/brew
+    for dir in /home/linuxbrew/.linuxbrew/bin /home/linuxbrew/.linuxbrew/sbin
+        contains -- $dir $PATH; or set -gx PATH $PATH $dir
+    end
+end
+
 if status is-interactive
     # Starship custom prompt
     command -v starship &> /dev/null && starship init fish | source
