@@ -1,0 +1,61 @@
+configuration {
+    font: "Inter 10";
+    show-icons: false;
+    matching: "fuzzy";
+    cycle: true;
+}
+* {
+    background: {{ $surface }};
+    panel: {{ $surfaceContainerLow }};
+    foreground: {{ $onSurface }};
+    muted: {{ $onSurfaceVariant }};
+    accent: {{ $primary }};
+    selection: {{ $primaryContainer }};
+    on-selection: {{ $onPrimaryContainer }};
+    outline: {{ $outlineVariant }};
+    background-color: transparent;
+    text-color: @foreground;
+    border-color: @outline;
+}
+window {
+    width: 620px;
+    location: center;
+    anchor: center;
+    background-color: @background;
+    border: 1px;
+    border-radius: 8px;
+    padding: 0px;
+}
+mainbox {
+    children: [ inputbar, listview, message ];
+    padding: 16px;
+    spacing: 12px;
+}
+inputbar {
+    children: [ prompt, entry ];
+    background-color: @panel;
+    border: 1px;
+    border-color: @outline;
+    border-radius: 5px;
+    padding: 12px 14px;
+    spacing: 12px;
+}
+prompt { text-color: @accent; }
+entry { placeholder: "Type to search"; placeholder-color: @muted; }
+listview {
+    lines: 8;
+    columns: 1;
+    fixed-height: false;
+    scrollbar: false;
+    spacing: 2px;
+}
+element {
+    padding: 10px 12px;
+    border-radius: 5px;
+}
+element normal.normal { background-color: transparent; }
+element selected.normal { background-color: @selection; text-color: @on-selection; }
+element-text { vertical-align: 0.5; text-color: @foreground; }
+element-text selected.normal { text-color: @on-selection; }
+message { padding: 2px 4px; }
+textbox { text-color: @muted; }

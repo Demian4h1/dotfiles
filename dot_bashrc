@@ -1,0 +1,2 @@
+# Minimal loader for this dotfiles repo (interactive bash hands off to fish).
+[[ -f ~/.bashrc_custom ]] && . ~/.bashrc_custom

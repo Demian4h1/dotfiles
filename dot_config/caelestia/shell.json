@@ -23,25 +23,25 @@
     "appearance": {
         "deformScale": 0,
         "rounding": {
-            "scale": 0.75
+            "scale": 0
         },
         "padding": {
             "scale": 0.9
         },
         "font": {
-            "clock": "Noto Sans",
-            "workspaces": "Noto Sans",
+            "clock": "Inter",
+            "workspaces": "Inter",
             "headline": {
-                "family": "Noto Sans"
+                "family": "Inter"
             },
             "title": {
-                "family": "Noto Sans"
+                "family": "Inter"
             },
             "body": {
-                "family": "Noto Sans"
+                "family": "Inter"
             },
             "label": {
-                "family": "Noto Sans"
+                "family": "Inter"
             },
             "mono": {
                 "family": "JetBrainsMono Nerd Font"

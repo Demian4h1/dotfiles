@@ -1,0 +1,70 @@
+configuration {
+    font: "Inter 10";
+    show-icons: true;
+    matching: "fuzzy";
+    cycle: true;
+}
+* {
+    background: #0b0c0c;
+    panel: #141413;
+    foreground: #ebe9e4;
+    muted: #a39e96;
+    accent: #df6124;
+    selection: #3a2117;
+    on-selection: #f3ddd2;
+    outline: #363636;
+    background-color: transparent;
+    text-color: @foreground;
+    border-color: @outline;
+}
+window {
+    width: 720px;
+    location: center;
+    anchor: center;
+    background-color: @background;
+    border: 1px;
+    border-radius: 8px;
+    padding: 0px;
+}
+mainbox {
+    children: [ inputbar, listview, message ];
+    padding: 14px;
+    spacing: 10px;
+}
+inputbar {
+    children: [ prompt, entry ];
+    background-color: @panel;
+    border: 1px;
+    border-color: @outline;
+    border-radius: 5px;
+    padding: 10px 14px;
+    spacing: 12px;
+}
+prompt { text-color: @accent; }
+entry { placeholder: "Search wallpapers"; placeholder-color: @muted; }
+listview {
+    columns: 3;
+    lines: 4;
+    fixed-height: true;
+    scrollbar: true;
+    spacing: 8px;
+}
+element {
+    orientation: vertical;
+    padding: 4px;
+    border: 1px;
+    border-color: @outline;
+    border-radius: 5px;
+    spacing: 4px;
+}
+element normal.normal { background-color: transparent; }
+element selected.normal { background-color: @selection; border-color: @accent; text-color: @on-selection; }
+element-icon { size: 150px; background-color: transparent; }
+element-text {
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    text-color: @foreground;
+}
+element-text selected.normal { text-color: @on-selection; }
+message { padding: 2px 4px; }
+textbox { text-color: @muted; }

@@ -54,7 +54,12 @@ def indicator(previous: tuple[int, int], current: tuple[int, int], memory: dict[
     available = memory.get('MemAvailable', memory.get('MemFree', 0))
     used = max(0, total - available)
     percent = 100 * used / total
-    state = 'critical' if percent >= 95 else 'warning' if percent >= 85 else 'normal'
+    if percent >= 95 or cpu >= 95 or (temperature is not None and temperature >= 90):
+        state = 'critical'
+    elif percent >= 85 or cpu >= 85 or (temperature is not None and temperature >= 80):
+        state = 'warning'
+    else:
+        state = 'normal'
     gib = 1024 * 1024
     lines = ['<b>System monitor</b>',
              f'CPU: {cpu:.0f}%',
@@ -67,7 +72,11 @@ def indicator(previous: tuple[int, int], current: tuple[int, int], memory: dict[
         disk_gib = 1024 ** 3
         lines.append(f'Disk: {disk["used"] / disk_gib:.1f} / {disk["total"] / disk_gib:.1f} GiB ({disk_percent:.0f}%)')
     lines.extend(['', 'Click to open system monitor'])
-    return {'text': '󰓅', 'class': state, 'tooltip': '\n'.join(lines), 'percentage': round(percent)}
+    parts = [f'󰍛 {percent:.0f}%']
+    if temperature is not None:
+        parts.append(f'󰔏 {temperature:.0f}°')
+    return {'text': '  '.join(parts), 'class': state, 'tooltip': '\n'.join(lines),
+            'percentage': round(percent)}
 
 
 def main() -> None:

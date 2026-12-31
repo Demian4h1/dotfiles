@@ -5,6 +5,8 @@ hl.config({
         rounding = vars.windowRounding,
         rounding_power = vars.windowRoundingPower,
 
+        wobble = { enabled = false },
+
         blur = {
             enabled           = vars.blurEnabled,
             xray              = vars.blurXray,

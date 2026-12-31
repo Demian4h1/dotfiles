@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Desktop menu for wallpaper and session actions."""
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+HOME = Path.home()
+MENU = HOME / '.config/caelestia/desktop-tools/menu.rasi'
+
+ROWS = [
+    ('Quick actions', 'Screenshots, recording, clipboard, and system tools',
+     [str(HOME / '.local/bin/desktop-quick')]),
+    ('Wallpaper', 'Choose a wallpaper',
+     [str(HOME / '.local/bin/desktop-wallpaper'), '--pick-wallpaper']),
+    ('Next wallpaper', 'Cycle to the next wallpaper',
+     [str(HOME / '.local/bin/desktop-wallpaper'), '--cycle-wallpaper']),
+    ('Lock screen', 'Lock the current session',
+     ['hyprctl', 'dispatch', 'global', 'caelestia:lock']),
+    ('Suspend', 'Suspend the computer', ['systemctl', 'suspend']),
+    ('Log out', 'Exit Hyprland and return to the login screen',
+     ['hyprctl', 'dispatch', 'exit']),
+    ('Reboot', 'Restart the computer', ['systemctl', 'reboot']),
+    ('Shut down', 'Power off the computer', ['systemctl', 'poweroff']),
+]
+CONFIRM = {'Log out', 'Reboot', 'Shut down'}
+
+
+def label_for(item) -> str:
+    label, description, _ = item
+    return f'{label}  ·  {description}'
+
+
+def pick_row() -> int | None:
+    command = ['rofi', '-no-config', '-theme', str(MENU), '-dmenu', '-i', '-no-custom',
+               '-p', 'Desktop', '-mesg', 'Enter runs action · Esc closes']
+    result = subprocess.run(command, input='\n'.join(label_for(item) for item in ROWS),
+                            capture_output=True, text=True)
+    if result.returncode == 1 or result.returncode < 0:
+        return None
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.strip() or 'The menu could not be opened')
+    selected = result.stdout.rstrip('\n')
+    for index, item in enumerate(ROWS):
+        if label_for(item) == selected:
+            return index
+    raise ValueError('The selected menu item is no longer available')
+
+
+def confirm(label: str) -> bool:
+    command = ['rofi', '-no-config', '-theme', str(MENU), '-dmenu', '-no-custom',
+               '-p', 'Confirm', '-mesg', label + '?']
+    result = subprocess.run(command, input='Cancel\n' + label, capture_output=True, text=True)
+    return result.returncode == 0 and result.stdout.strip() == label
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--list', action='store_true', help='list actions without opening the menu')
+    args = parser.parse_args()
+    if args.list:
+        print('\n'.join(label_for(item) for item in ROWS))
+        return 0
+    try:
+        index = pick_row()
+        if index is None:
+            return 0
+        label, _, action = ROWS[index]
+        if label in CONFIRM and not confirm(label):
+            return 0
+        return subprocess.run(action, check=False).returncode
+    except (OSError, RuntimeError, ValueError) as error:
+        print(str(error), file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -57,8 +57,8 @@ def launch_plan(course: dict) -> list[dict]:
     for role, suffix in (('editor', ['nvim', '--', str(directory)]),
                          ('terminal', []), ('notes', ['nvim', '--', str(notes)])):
         app_id = f'course-{course["id"]}-{role}'
-        command = ['foot', '--app-id=' + app_id, '--title=' + course['label'] + ' · ' + role,
-                   '--working-directory=' + str(directory), *suffix]
+        command = ['kitty', '--class=' + app_id, '--title=' + course['label'] + ' · ' + role,
+                   '--directory=' + str(directory), *suffix]
         plan.append({'role': role, 'class': app_id, 'command': command})
     plan.append({'role': 'browser', 'class': 'zen',
                  'command': ['zen-browser', '--new-window', course['browserUrl']]})
@@ -115,7 +115,7 @@ def locate(role: dict, windows: list[dict], saved: dict) -> dict | None:
 def open_course(course: dict, state: Path = STATE) -> None:
     if not course['directory'].is_dir():
         raise ValueError('The course folder no longer exists')
-    for executable in ('foot', 'nvim', 'zen-browser'):
+    for executable in ('kitty', 'nvim', 'zen-browser'):
         if not shutil.which(executable):
             raise ValueError('Required course application is unavailable: ' + executable)
     with single_instance(state / (course['id'] + '.lock')) as acquired:

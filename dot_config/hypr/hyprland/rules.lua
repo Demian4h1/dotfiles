@@ -39,8 +39,12 @@ local todo_app_tag = "todo_app"
 ---- Window rules ----
 ----------------------
 
--- Apply default opacity to all windows except fullscreen
-hl.window_rule({ match = { fullscreen = false }, opacity = vars.windowOpacity .. " override" })
+-- Apply default opacity to all windows except fullscreen when translucent.
+-- At 1.0 the override forces an unnecessary alpha pass on every window, which
+-- can leave a 1px flickering seam against layer surfaces at fractional scale.
+if vars.windowOpacity < 1 then
+    hl.window_rule({ match = { fullscreen = false }, opacity = vars.windowOpacity .. " override" })
+end
 
 -- Center all floating windows except xwayland windows (xwayland popups count as windows)
 hl.window_rule({ match = { float = true, xwayland = false }, center = true })
@@ -61,7 +65,7 @@ hl.window_rule({
 
 -- Opaque apps
 tagged_rule(opaque_tag, {
-    "foot",                          -- Terminal
+    "kitty",                         -- Terminal
     "equibop",                       -- Discord client
     "org.quickshell",                -- Quickshell
     "feh|imv|swappy",                -- Image viewers
@@ -138,13 +142,9 @@ tagged_rule(xwl_popup_tag, {
 tagged_rule(system_monitor_tag, { "btop" }, "class")
 tagged_rule(music_player_tag, {
     "feishin|Supersonic|Plexamp",                                  -- Self hosted
-    "Spotify",                                                     -- Spotify
     "Cider",                                                       -- Apple music
     "com.github.th-ch.youtube-music|com-maxrave-simpmusic-MainKt", -- YouTube music
 }, "class")
-tagged_rule(music_player_tag, {
-    "Spotify|Spotify Free" -- Spotify wayland, it has no class for some reason
-}, "initial_title")
 tagged_rule(communication_app_tag, {
     "discord|equibop|vesktop", -- Discord clients
     "whatsapp"                 -- Whatsapp
@@ -216,6 +216,7 @@ hl.layer_rule({ match = { namespace = "logout_dialog" }, animation = "fade" })  
 hl.layer_rule({ match = { namespace = "selection" }, animation = "fade" })                  -- slurp
 hl.layer_rule({ match = { namespace = "wayfreeze" }, animation = "fade" })                  -- wayfreeze
 hl.layer_rule({ match = { namespace = "launcher" }, animation = "popin 80%", blur = true }) -- Fuzzel
+hl.layer_rule({ match = { namespace = "sherlock" }, animation = "popin 80%", blur = true, ignore_alpha = 0.9 }) -- Sherlock launcher
 
 -- Shell
 hl.layer_rule({ match = { namespace = "caelestia-(border-exclusion|area-picker)" }, no_anim = true })

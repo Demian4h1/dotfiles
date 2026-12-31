@@ -78,8 +78,8 @@ def dropdown() -> None:
         if window is None:
             # Launch as an argument array; no shell interpolation or command injection.
             with (STATE / 'dropdown.log').open('a') as log:
-                process = subprocess.Popen(['foot', '--app-id=' + APP_ID, '--title=Drop-down Terminal',
-                                            '--working-directory=' + str(HOME)],
+                process = subprocess.Popen(['kitty', '--class=' + APP_ID, '--title=Drop-down Terminal',
+                                            '--directory=' + str(HOME)],
                                            stdout=subprocess.DEVNULL, stderr=log, start_new_session=True)
             deadline = time.monotonic() + 5
             while time.monotonic() < deadline:

@@ -1,8 +1,7 @@
-
 # Default code editor and terminal
 set -gx EDITOR nvim
 set -gx VISUAL nvim
-set -gx TERMINAL foot
+set -gx TERMINAL kitty
 
 if status is-interactive
     # Use columns for ls; the existing ll/lla abbreviations keep long listings.
@@ -46,22 +45,4 @@ if status is-interactive
 
     # Tree view up to two levels deep.
     abbr lt 'eza --tree --level=2 --icons --group-directories-first'
-
-    # Replace the Caelestia startup banner with a compact Berserk greeting.
-    function fish_greeting
-        set_color white
-        if command -q figlet
-            command figlet -f small -w 80 BERSERK
-        else
-            printf '\n  B E R S E R K\n\n'
-        end
-        set_color red
-        printf '  𒉭'
-        set_color brblack
-        printf '  STRUGGLER\n\n'
-        set_color normal
-        if command -q fastfetch
-            command fastfetch --key-padding-left 5
-        end
-    end
 end

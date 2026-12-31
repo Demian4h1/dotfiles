@@ -1,0 +1,374 @@
+@import "clean-colors.css";
+
+/*
+ * HANCORE waybar-themes V2.9e, refined for this desktop:
+ * - flush at the top and full width so the exclusive zone is exactly
+ *   32 logical px = 40 physical px at 1.25 scale
+ * - the 4px ridge frame stays continuous around the bar; chips (active
+ *   workspace, media) sit inset from the frame instead of covering it
+ * - Ember accents are used sparingly (active workspace, clock, media,
+ *   critical/warning states) over the original #0b0c0c / #ebe9e4 tokens
+ * - secondary text uses lighter weights/opacity so the 12px/900 core keeps
+ *   the v2.9e voice while numbers and state read at a glance
+ */
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 12px;
+    font-weight: 900;
+    border: none;
+    border-radius: 0px;
+    min-height: 0px;
+    margin: 0rem 0rem 0rem 0rem;
+}
+
+window#waybar {
+    background-color: transparent;
+}
+
+/* Container L1: the v2.9e framed strip, flush and full-width. */
+#waybar > box {
+    margin: 0px 0px 0px 0px;
+    padding: 0px 0px 0px 0px;
+    border-radius: 5px;
+    border: none;
+    background-color: @bg;
+    box-shadow: inset 0 0 0 4px @grey, inset 0 0 0 2px #616161;
+}
+
+window#waybar.empty #mpris {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+}
+
+.modules-left {
+    margin-left: 4px;
+}
+
+.modules-right {
+    margin-right: 4px;
+}
+
+/* Only the dynamic media and tray separators remain. */
+#custom-separator3,
+#custom-separator4 {
+    color: alpha(@fg, 0.28);
+    opacity: 1;
+    font-size: 11px;
+    font-weight: 400;
+    padding: 1px 5px;
+    margin: 0px;
+}
+
+#custom-separator3.hide,
+#custom-separator4.hide {
+    color: transparent;
+    padding: 0px;
+    margin: 0px;
+    min-width: 0px;
+}
+
+/* Launcher: the v2.9e Omarchy logo block becomes this desktop's glyph. */
+#custom-launcher {
+    color: @fg;
+    font-family: "Noto Sans Cuneiform", "JetBrainsMono Nerd Font";
+    font-size: 12px;
+    font-weight: 400;
+    padding: 1px 8px 1px 8px;
+    margin: 0px 1px 0px 0px;
+    transition: color 140ms ease;
+}
+
+#custom-launcher:hover {
+    color: @red;
+}
+
+/* Idle inhibitor: open eye = keeping the session awake, slash = normal. */
+#idle_inhibitor {
+    color: alpha(@fg, 0.36);
+    padding: 1px 8px 1px 8px;
+    transition: color 140ms ease;
+}
+
+#idle_inhibitor.activated {
+    color: @red;
+}
+
+#idle_inhibitor:hover {
+    color: @fg;
+}
+
+#idle_inhibitor.activated:hover {
+    color: @red;
+}
+
+/* Media: one inset Ember chip; paused drops back to a quiet outline. */
+#mpris {
+    margin: 4px 4px 4px 2px;
+    padding: 0px 9px 0px 9px;
+    border-radius: 2px;
+    background-color: @red;
+    color: @bg;
+    font-weight: 900;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+#mpris.paused {
+    background-color: alpha(@red, 0.18);
+    color: alpha(@fg, 0.88);
+    box-shadow: inset 0 0 0 1px alpha(@red, 0.42);
+}
+
+#mpris.stopped {
+    background-color: transparent;
+    color: alpha(@fg, 0.55);
+}
+
+/* Workspaces: centered strip; occupied = Ember text, active = inset chip. */
+#workspaces {
+    background-color: transparent;
+    margin: 0px;
+    padding: 0px;
+}
+
+#workspaces button {
+    all: initial;
+    padding: 0px 9px;
+    margin: 4px 1px;
+    min-height: 24px;
+    color: @red;
+    opacity: 1;
+    font-family: "JetBrainsMono Nerd Font";
+    font-weight: 900;
+    font-size: 12px;
+    border-radius: 2px;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+#workspaces button.active {
+    color: @bg;
+    border-radius: 2px;
+    background-color: @red;
+    opacity: 1;
+}
+
+#workspaces button.empty {
+    color: alpha(@fg, 0.26);
+}
+
+#workspaces button.empty.active {
+    color: @bg;
+    background-color: @red;
+}
+
+#workspaces button.urgent {
+    color: @bg;
+    background-color: @fg;
+}
+
+#workspaces button:hover {
+    color: @fg;
+    background-color: alpha(@fg, 0.10);
+}
+
+#workspaces button.empty:hover {
+    color: alpha(@fg, 0.88);
+    background-color: alpha(@fg, 0.08);
+}
+
+#workspaces button.active:hover {
+    color: @bg;
+    background-color: @red;
+}
+
+#workspaces button.empty.active:hover {
+    color: @bg;
+    background-color: @red;
+}
+
+/* L1 single modules. */
+#custom-system,
+#power-profiles-daemon,
+#backlight,
+#pulseaudio,
+#bluetooth,
+#language,
+#battery,
+#clock,
+#clock.date,
+#custom-menu {
+    min-width: 12px;
+    color: @fg;
+    opacity: 1;
+    padding: 1px 8px 1px 8px;
+    margin: 0px;
+    transition: color 140ms ease;
+}
+
+#custom-system:hover,
+#power-profiles-daemon:hover,
+#backlight:hover,
+#pulseaudio:hover,
+#bluetooth:hover,
+#battery:hover,
+#custom-menu:hover {
+    color: @red;
+}
+
+/* Compact live telemetry: RAM and temperature. */
+#custom-system {
+    color: alpha(@fg, 0.92);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.25px;
+    padding: 1px 8px 1px 8px;
+}
+
+#custom-system.warning {
+    color: #e3c1b1;
+}
+
+#custom-system.critical {
+    color: @red;
+}
+
+/* Power profile: click to cycle; balanced stays quiet, extremes pop. */
+#power-profiles-daemon {
+    padding: 1px 6px 1px 6px;
+    color: alpha(@fg, 0.72);
+}
+
+#power-profiles-daemon.performance {
+    color: @red;
+}
+
+#power-profiles-daemon.power-saver {
+    color: #9ab87a;
+}
+
+#power-profiles-daemon.balanced {
+    color: alpha(@fg, 0.72);
+}
+
+#backlight {
+    padding: 1px 8px 1px 8px;
+}
+
+#pulseaudio {
+    padding: 1px 8px 1px 8px;
+}
+
+#pulseaudio.muted {
+    color: alpha(@fg, 0.42);
+}
+
+#bluetooth {
+    padding: 1px 6px 1px 6px;
+    color: alpha(@fg, 0.50);
+}
+
+#bluetooth.connected {
+    color: @fg;
+}
+
+#bluetooth.disabled,
+#bluetooth.off,
+#bluetooth.no-controller {
+    color: alpha(@fg, 0.30);
+}
+
+#bluetooth.no-controller {
+    min-width: 0px;
+    padding: 0px;
+}
+
+#bluetooth.discoverable,
+#bluetooth.discovering {
+    color: @red;
+}
+
+#language {
+    color: @red;
+    padding: 1px 7px 1px 7px;
+}
+
+#language.us {
+    padding: 0px;
+    margin: 0px;
+    min-width: 0px;
+    border: none;
+    background: transparent;
+}
+
+#battery {
+    padding: 1px 10px 1px 8px;
+}
+
+#pulseaudio.warning,
+#battery.warning:not(.charging) {
+    color: #e3c1b1;
+}
+
+#pulseaudio.critical {
+    color: @red;
+}
+
+#battery.critical:not(.charging) {
+    background-color: transparent;
+    color: #e6d8ba;
+    animation-name: blink2;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink2 {
+    to {
+        background-color: transparent;
+        color: #f53c3c;
+    }
+}
+
+#clock {
+    color: @red;
+    padding: 1px 4px 1px 8px;
+}
+
+#clock.date {
+    color: alpha(@fg, 0.70);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    padding: 1px 8px 1px 4px;
+}
+
+#tray {
+    padding: 1px 4px 1px 2px;
+}
+
+#custom-menu {
+    color: @fg;
+    padding: 1px 8px 1px 8px;
+}
+
+#custom-menu:hover {
+    color: @red;
+}
+
+tooltip {
+    padding: 6px 8px;
+    background-color: @bg;
+    border: 2px solid @grey;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px #616161;
+}
+
+tooltip label {
+    color: @fg;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 11px;
+    font-weight: 500;
+}

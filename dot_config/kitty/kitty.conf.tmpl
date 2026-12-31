@@ -1,0 +1,55 @@
+# pocket-dots kitty layout, fixed Ember terminal palette.
+
+# Fonts
+font_size          12
+
+# Tabs
+map cmd+1 goto_tab 1
+map cmd+2 goto_tab 2
+map cmd+3 goto_tab 3
+map cmd+4 goto_tab 4
+map cmd+5 goto_tab 5
+map cmd+6 goto_tab 6
+map cmd+7 goto_tab 7
+map cmd+8 goto_tab 8
+map cmd+9 goto_tab 9
+
+# Window
+hide_window_decorations titlebar-only
+window_padding_width 16
+background_opacity 0.78
+dynamic_background_opacity yes
+confirm_os_window_close -1
+
+remember_window_size no
+sync_to_monitor no
+
+# Scrolling
+scrollbar_handle_opacity 0
+scrollbar_track_opacity 0
+
+# Input and shell
+enable_audio_bell no
+shell zsh
+shell_integration enabled no-cursor no-title
+env ZDOTDIR={{ .chezmoi.homeDir }}/.config/caelestia/zsh
+url_style curly
+cursor_shape block
+cursor_trail 20
+cursor_trail_decay 0.02 0.13
+cursor_trail_start_threshold 0
+
+# Colors: fixed Ember palette shared with the desktop and Neovim.
+include ./theme.conf
+
+# btop can reload its theme through the local control socket without closing.
+allow_remote_control socket-only
+listen_on unix:@kitty-{kitty_pid}
+
+
+# BEGIN_KITTY_FONTS
+font_family      family="JetBrainsMono Nerd Font"
+bold_font        auto
+italic_font      auto
+bold_italic_font auto
+# END_KITTY_FONTS

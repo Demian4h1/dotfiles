@@ -1,0 +1,17 @@
+/*
+ * HANCORE waybar-themes v2.9e original colors.
+ * @background/@foreground are the Omarchy waybar.css tokens used by v2.9e
+ * (sampled from the shipped V2.9e.png because ../omarchy/current/theme is not
+ * part of the theme repo); @red/@grey/@blink-fg are copied verbatim from
+ * config/V2.9e/style.css.
+ *
+ * desktop_palette.py intentionally no longer writes this file, so wallpaper
+ * or palette re-application cannot overwrite the v2.9e theme colors.
+ */
+@define-color background #0b0c0c;
+@define-color foreground #ebe9e4;
+@define-color bg @background;
+@define-color fg @foreground;
+@define-color red #df6124;
+@define-color grey #363636;
+@define-color blink-fg #2f4f4f;

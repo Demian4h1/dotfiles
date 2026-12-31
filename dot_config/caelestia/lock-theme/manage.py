@@ -16,8 +16,7 @@ SYSTEM = Path('/etc/xdg/quickshell/caelestia')
 GENERATED = HOME / '.local/share/caelestia/lock-theme-shell'
 LINK = HOME / '.config/caelestia/shell-root/quickshell/caelestia'
 STATE = HOME / '.local/state/caelestia/lock-theme'
-PRESET = HOME / '.config/caelestia/presets/graphite-teal'
-FILES = [HOME / '.config/caelestia/shell.json', PRESET / 'shell.json']
+FILES = [HOME / '.config/caelestia/shell.json']
 
 
 def minimal_surface(source):
@@ -82,6 +81,32 @@ def write_json(path, data):
     atomic_text(path, json.dumps(data, ensure_ascii=False, indent=4) + '\n')
 
 
+def overlay_tree(upstream, overrides, target, special=None, prefix=()):
+    """Mirror upstream into target, copying local overrides and symlinking the rest."""
+    target.mkdir(parents=True, exist_ok=True)
+    names = {entry.name for entry in upstream.iterdir()}
+    if overrides.is_dir():
+        names |= {entry.name for entry in overrides.iterdir()}
+    for name in sorted(names):
+        source = upstream / name
+        override = overrides / name
+        relative = prefix + (name,)
+        destination = target / name
+        has_special = special and any(key[:len(relative)] == relative for key in special)
+        if special and relative in special:
+            shutil.copy2(special[relative], destination)
+        elif override.is_file():
+            shutil.copy2(override, destination)
+        elif source.is_dir() and (override.is_dir() or has_special):
+            overlay_tree(source, override, destination, special, relative)
+        elif source.is_dir():
+            destination.symlink_to(source, target_is_directory=True)
+        elif override.is_dir():
+            shutil.copytree(override, destination)
+        elif source.exists():
+            destination.symlink_to(source)
+
+
 def prepare(output):
     if output.exists() and any(output.iterdir()):
         raise ValueError('Prepare needs an empty output folder: ' + str(output))
@@ -89,12 +114,24 @@ def prepare(output):
     for entry in SYSTEM.iterdir():
         if entry.name == 'shell.qml':
             shutil.copy2(entry, output / entry.name)
-        elif entry.name != 'modules':
+        elif entry.name not in ('modules', 'components'):
             (output / entry.name).symlink_to(entry, target_is_directory=entry.is_dir())
+    overlay_tree(
+        SYSTEM / 'components',
+        SOURCE / 'components',
+        output / 'components',
+        special={('widgets', 'WallpaperImpl.qml'): SOURCE / 'WallpaperImpl.qml'},
+    )
+    shutil.copytree(SOURCE / 'shaders', output / 'shaders')
     modules = output / 'modules'
     modules.mkdir()
     for entry in (SYSTEM / 'modules').iterdir():
-        if entry.name != 'lock':
+        if entry.name == 'lock':
+            continue
+        override = SOURCE / entry.name
+        if override.is_dir():
+            overlay_tree(entry, override, modules / entry.name)
+        else:
             (modules / entry.name).symlink_to(entry, target_is_directory=entry.is_dir())
     lock = modules / 'lock'
     lock.mkdir()

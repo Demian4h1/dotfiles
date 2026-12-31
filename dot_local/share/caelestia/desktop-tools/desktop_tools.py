@@ -243,18 +243,33 @@ def load_shortcuts(home: Path = USER_HOME) -> list[Shortcut]:
     return build_shortcuts(json.loads(result.stdout))
 
 
-def choose(rows: list[str], prompt: str, message: str, query: str = '') -> int | None:
-    command = ['rofi', '-no-config', '-theme', str(CONFIG_DIR / 'menu.rasi'), '-dmenu',
-               '-i', '-no-custom', '-format', 'i', '-p', prompt, '-mesg', message]
-    if query: command += ['-filter', query]
-    result = subprocess.run(command, input='\n'.join(clean_label(row) for row in rows),
-                            capture_output=True, text=True)
-    if result.returncode == 1: return None  # Escape/click outside.
-    if result.returncode != 0: raise RuntimeError(result.stderr.strip() or 'The menu could not be opened')
+def rofi_select(rows: list[str], theme: Path, prompt: str, message: str, *,
+                icons: bool = False, query: str = '') -> int | None:
+    command = ['rofi', '-no-config', '-theme', str(theme), '-dmenu', '-i', '-no-custom',
+               '-format', 'i', '-p', prompt, '-mesg', message]
+    if icons:
+        command += ['-show-icons', '-icon-theme', 'Papirus-Dark',
+                    '-fallback-icon-themes', 'Papirus,Adwaita,hicolor']
+    if query:
+        command += ['-filter', query]
+    result = subprocess.run(command, input='\n'.join(rows), capture_output=True, text=True)
+    if result.returncode == 1 or result.returncode < 0: return None  # Escape, click outside, or pkill.
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.strip() or 'The menu could not be opened')
     try: selected = int(result.stdout.strip())
     except ValueError as error: raise ValueError('The menu returned an invalid selection') from error
     if not 0 <= selected < len(rows): raise ValueError('The selected item is no longer available')
     return selected
+
+
+def rofi_error(message: str, theme: Path) -> None:
+    if shutil.which('rofi'):
+        subprocess.run(['rofi', '-no-config', '-theme', str(theme), '-e', str(message)], check=False)
+
+
+def choose(rows: list[str], prompt: str, message: str, query: str = '') -> int | None:
+    return rofi_select([clean_label(row) for row in rows], CONFIG_DIR / 'menu.rasi',
+                       prompt, message, query=query)
 
 
 def run_projects(args) -> None:

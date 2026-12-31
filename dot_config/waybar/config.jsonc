@@ -1,0 +1,192 @@
+{
+  "name": "clean-desktop",
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "spacing": 0,
+  "exclusive": true,
+  "passthrough": false,
+  "fixed-center": true,
+  "reload_style_on_change": true,
+  "modules-left": [
+    "custom/launcher",
+    "idle_inhibitor",
+    "custom/separator3",
+    "mpris",
+    "custom/system"
+  ],
+  "modules-center": [
+    "hyprland/workspaces"
+  ],
+  "modules-right": [
+    "power-profiles-daemon",
+    "backlight",
+    "pulseaudio",
+    "bluetooth",
+    "hyprland/language",
+    "battery",
+    "clock",
+    "clock#date",
+    "custom/separator4",
+    "tray",
+    "custom/menu"
+  ],
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "cursor": true,
+    "format": "{icon}",
+    "format-icons": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "10": "9+"
+    },
+    "persistent-workspaces": {
+      "*": 10
+    },
+    "on-click": "activate",
+    "tooltip": false
+  },
+  "custom/separator3": {
+    "exec": "sh -c 'if pgrep -x cliamp >/dev/null || playerctl status 2>/dev/null | grep -qE \"Playing|Paused\"; then echo \"{\\\"text\\\":\\\"│\\\",\\\"class\\\":\\\"show\\\"}\"; else echo \"{\\\"text\\\":\\\"\\\",\\\"class\\\":\\\"hide\\\"}\"; fi'",
+    "return-type": "json",
+    "interval": 2,
+    "format": "{}"
+  },
+  "custom/separator4": {
+    "exec": "sh -c 'count=$(busctl --user get-property org.kde.StatusNotifierWatcher /StatusNotifierWatcher org.kde.StatusNotifierWatcher RegisteredStatusNotifierItems 2>/dev/null | sed -n \"s/^as \\([0-9]\\+\\).*/\\1/p\"); if [ \"${count:-0}\" -gt 0 ]; then echo \"{\\\"text\\\":\\\"│\\\",\\\"class\\\":\\\"show\\\"}\"; else echo \"{\\\"text\\\":\\\"\\\",\\\"class\\\":\\\"hide\\\"}\"; fi'",
+    "return-type": "json",
+    "interval": 2
+  },
+  "custom/launcher": {
+    "format": "𒉭",
+    "tooltip-format": "Sherlock · Super\nRight-click: quick actions",
+    "on-click": "/home/m1000/.local/bin/desktop-launcher",
+    "on-click-right": "/home/m1000/.local/bin/desktop-quick"
+  },
+  "custom/system": {
+    "exec": "/home/m1000/.local/bin/desktop-system",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": true,
+    "exec-on-event": false,
+    "restart-interval": 5,
+    "on-click": "hyprctl eval 'require(\"utils.functions\").toggle(\"sysmon\")()'"
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip": true,
+    "tooltip-format": "Power profile: {profile}\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}",
+    "format-icons": {
+      "default": "",
+      "performance": "",
+      "balanced": "",
+      "power-saver": ""
+    }
+  },
+  "backlight": {
+    "format": "󰃠 {percent}%",
+    "tooltip": true,
+    "tooltip-format": "Brightness · {percent}%\nScroll to adjust",
+    "interval": 2
+  },
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip-format": "<span size='larger' weight='bold'>{:%A, %d %B %Y}</span>\n<tt>{calendar}</tt>",
+    "on-click": "caelestia shell drawers toggle dashboard"
+  },
+  "clock#date": {
+    "format": "{:%a %d %b}",
+    "tooltip-format": "<span size='larger' weight='bold'>{:%A, %d %B %Y}</span>\n<tt>{calendar}</tt>",
+    "on-click": "caelestia shell drawers toggle dashboard"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "on-click": "pwvucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "tooltip-format": "{desc} · {volume}%",
+    "scroll-step": 5,
+    "format-muted": "",
+    "format-icons": {
+      "default": [" ", " ", " "]
+    }
+  },
+  "bluetooth": {
+    "format": "󰂯",
+    "format-on": "󰂯",
+    "format-off": "󰂲",
+    "format-disabled": "󰂲",
+    "format-no-controller": "",
+    "format-connected": "󰂱 {num_connections}",
+    "format-connected-battery": "󰂱 {device_battery_percentage}%",
+    "tooltip-format": "{controller_alias}\n{num_connections} connected",
+    "tooltip-format-connected": "{controller_alias}\n{num_connections} connected\n\n{device_enumerate}",
+    "on-click": "blueman-manager"
+  },
+  "hyprland/language": {
+    "format": "{}",
+    "format-en": "",
+    "format-mn": "MN",
+    "tooltip": false
+  },
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰂄 {capacity}%",
+    "format-full": "{icon} {capacity}%",
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "tooltip-format": "{timeTo} · {capacity}%",
+    "interval": 5,
+    "on-click": "/home/m1000/.local/bin/desktop-menu",
+    "states": {
+      "warning": 30,
+      "critical": 15
+    }
+  },
+  "tray": {
+    "icon-size": 13,
+    "spacing": 2
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "",
+      "deactivated": ""
+    }
+  },
+  "mpris": {
+    "format": " {dynamic}",
+    "format-paused": "󰝛 {dynamic}",
+    "title-len": 20,
+    "dynamic-len": 36,
+    "interval": 1,
+    "dynamic-order": ["title", "position", "length"],
+    "dynamic-importance-order": ["title", "position", "length"],
+    "tooltip-format": "{player} ({status}):\n{artist} - {title}",
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "on-scroll-up": "playerctl previous",
+    "on-scroll-down": "playerctl next"
+  },
+  "custom/menu": {
+    "format": "󰐥",
+    "tooltip-format": "Desktop menu · wallpaper, quick actions, power",
+    "on-click": "/home/m1000/.local/bin/desktop-menu"
+  }
+}

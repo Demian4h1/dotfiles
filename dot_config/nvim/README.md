@@ -1,6 +1,6 @@
-# Graphite + Teal Neovim
+# Ember Neovim
 
-Modular Neovim 0.12 configuration themed from Caelestia's live palette
+Modular Neovim 0.12 configuration themed from Caelestia's fixed Ember palette
 (`~/.local/state/caelestia/scheme.json`).
 
 ## Install
@@ -135,9 +135,11 @@ Useful commands:
 
 ## Theme
 
-`lua/graphite_teal.lua` reads Caelestia's `scheme.json` at startup and maps it
-onto OneDark. Re-run `desktop-theme apply` (or switch the Caelestia theme) and
-restart Neovim to pick up a new palette.
+`lua/graphite_teal.lua` reads Caelestia's `scheme.json` at startup and maps the
+fixed Ember palette onto OneDark. The editor surface is transparent so it shares
+Kitty's frosted background, while lualine and highlights use Ember's `#df6124`
+accent. Re-run `desktop-wallpaper --from-wallpaper` and restart Neovim if
+`scheme.json` changes.
 
 ## External dependencies
 

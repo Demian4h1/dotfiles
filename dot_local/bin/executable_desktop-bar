@@ -1,2 +1,2 @@
 #!/bin/sh
-exec python3 /home/m1000/.local/share/caelestia/desktop-tools/desktop_bar.py "$@"
+exec python3 $HOME/.local/share/caelestia/desktop-tools/desktop_bar.py "$@"

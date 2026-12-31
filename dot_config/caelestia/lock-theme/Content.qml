@@ -4,6 +4,7 @@ import "center"
 import QtQuick
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.services
 
 Item {
@@ -23,9 +24,9 @@ Item {
         timeText: Time.hourStr + ":" + Time.minuteStr + (Units.twelveHourClock ? " " + Time.amPmStr : "")
         dateText: Time.format("dddd, d MMMM")
         fontFamily: Tokens.font.body.medium.family
-        accent: Colours.palette.m3primary
-        foreground: Colours.palette.m3onSurface
-        muted: Colours.palette.m3onSurfaceVariant
+        accent: Colours.palette.primary
+        foreground: Colours.palette.onSurface
+        muted: Colours.palette.onSurfaceVariant
 
         // Reuse the installed controls, including keyboard input, biometrics,
         // error feedback, and Caps Lock / keyboard-layout warnings.

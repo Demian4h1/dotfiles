@@ -1,4 +1,4 @@
--- Follow Caelestia's palette while keeping the existing OneDark plugin and integrations.
+-- Follow Caelestia's fixed Ember palette while keeping the existing OneDark plugin and integrations.
 local M = {}
 
 local function read_scheme()
@@ -24,23 +24,23 @@ function M.palette()
     end
 
     return {
-        bg = c("surface", "111315"),
-        panel = c("surfaceContainer", "1a1d21"),
-        fg = c("onSurface", "e6e8eb"),
-        muted = c("onSurfaceVariant", "a5adb6"),
-        accent = c("primary", "9bd0cc"),
-        on_accent = c("onPrimary", "153330"),
-        lowest = c("surfaceContainerLowest", "0d0f11"),
-        high = c("surfaceContainerHigh", "21252a"),
-        accent_container = c("primaryContainer", "263c3a"),
-        outline = c("outline", "727b85"),
-        outline_variant = c("outlineVariant", "383f47"),
-        purple = c("mauve", "b5accd"),
-        green = c("green", "9fbd9a"),
-        orange = c("peach", "c9ab91"),
-        blue = c("blue", "9bafc9"),
-        yellow = c("yellow", "cbb98a"),
-        red = c("red", "d99a96"),
+        bg = c("surface", "0b0c0c"),
+        panel = c("surfaceContainer", "1d1c1a"),
+        fg = c("onSurface", "ebe9e4"),
+        muted = c("onSurfaceVariant", "a39e96"),
+        accent = c("primary", "df6124"),
+        on_accent = c("onPrimary", "0b0c0c"),
+        lowest = c("surfaceContainerLowest", "060707"),
+        high = c("surfaceContainerHigh", "232321"),
+        accent_container = c("primaryContainer", "3a2117"),
+        outline = c("outline", "8a857d"),
+        outline_variant = c("outlineVariant", "363636"),
+        purple = c("mauve", "c39aa8"),
+        green = c("green", "9aad6b"),
+        orange = c("peach", "e88a5c"),
+        blue = c("blue", "8fa8c8"),
+        yellow = c("yellow", "e3b56f"),
+        red = c("red", "e46876"),
     }
 end
 
@@ -50,7 +50,7 @@ function M.setup()
     vim.opt.background = "dark"
     require("onedark").setup({
         style = "darker",
-        transparent = false,
+        transparent = true,
         term_colors = true,
         ending_tildes = false,
         code_style = {
@@ -85,18 +85,22 @@ function M.setup()
             diff_text = "#32474b",
         },
         highlights = {
-            Normal = { fg = p.fg, bg = p.bg },
-            NormalNC = { fg = p.fg, bg = p.bg },
+            Normal = { fg = p.fg },
+            NormalNC = { fg = p.fg },
             NormalFloat = { fg = p.fg, bg = p.panel },
             FloatBorder = { fg = p.outline_variant, bg = p.panel },
-            WinSeparator = { fg = p.outline_variant, bg = p.bg },
-            SignColumn = { bg = p.bg },
-            LineNr = { fg = p.outline, bg = p.bg },
-            CursorLineNr = { fg = p.accent, bg = p.bg },
+            WinSeparator = { fg = p.outline_variant },
+            LineNr = { fg = p.outline },
+            CursorLineNr = { fg = p.accent },
             StatusLine = { fg = p.muted, bg = p.panel },
             StatusLineNC = { fg = p.outline, bg = p.panel },
             Visual = { bg = p.accent_container },
             PmenuSel = { fg = p.on_accent, bg = p.accent },
+            -- Keep the built-in intro and matching syntax accents in Ember's orange family.
+            Special = { fg = p.accent },
+            Identifier = { fg = p.orange },
+            NonText = { fg = p.outline_variant },
+            SpecialKey = { fg = p.outline },
         },
         diagnostics = { darker = true, undercurl = true, background = false },
     })

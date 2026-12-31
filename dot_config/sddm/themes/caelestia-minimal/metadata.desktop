@@ -1,0 +1,13 @@
+[SddmGreeterTheme]
+Name=Caelestia Minimal
+Description=Clean, minimal login screen with a softly blurred wallpaper and a dark glass card.
+Author=m1000
+License=MIT
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=caelestia-minimal
+Theme-API=2.0
+QtVersion=6
+Screenshot=preview.png

@@ -1,0 +1,67 @@
+// Pocket-dots greeting for Kitty, modelled on the rounded glass terminal rice:
+// animated pixel-art mascot, user@host title, aligned icon keys and palette dots.
+// Colours use ANSI slots so the fixed Ember Kitty palette drives the whole block.
+// Mascots: twenty-two animated sprites in ~/.config/fastfetch/mascots/
+// (CC0 action sprites + mainstream anime stickers; see ATTRIBUTION.md).
+// fastfetch chooses one at random per launch.
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+    "logo": {
+        "type": "kitty",
+        "source": "~/.config/fastfetch/mascots/*.gif",
+        "animationFrame": 0,
+        "width": 26,
+        "padding": {
+            "top": 1,
+            "right": 2
+        }
+    },
+
+    "display": {
+        "separator": "  ",
+        "key": {
+            "width": 11
+        },
+        "color": {
+            "separator": "38;5;8"
+        }
+    },
+
+    "modules": [
+        {
+            "type": "title",
+            "color": {
+                "user": "38;5;3",
+                "at": "38;5;3",
+                "host": "38;5;8"
+            }
+        },
+        {
+            "type": "custom",
+            "key": " ",
+            "format": "────────────────────────────",
+            "outputColor": "38;5;8"
+        },
+        { "type": "os",       "key": "󰣇 OS",     "keyColor": "38;5;3" },
+        { "type": "kernel",   "key": " Kernel", "keyColor": "38;5;8" },
+        { "type": "wm",       "key": " WM",     "keyColor": "38;5;8" },
+        { "type": "shell",    "key": " Shell",  "keyColor": "38;5;3" },
+        { "type": "terminal", "key": "󰄛 Term",   "keyColor": "38;5;8" },
+        { "type": "packages", "key": "󰏖 Pkgs",   "keyColor": "38;5;8" },
+        { "type": "uptime",   "key": "󰅐 Uptime", "keyColor": "38;5;3" },
+        {
+            "type": "memory",
+            "key": "󰍛 RAM",
+            "keyColor": "38;5;8",
+            "format": "{1} / {2} ({3})"
+        },
+        "break",
+        {
+            "type": "colors",
+            "key": " ",
+            "symbol": "circle",
+            "paddingLeft": 0
+        }
+    ]
+}

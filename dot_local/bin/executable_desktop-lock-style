@@ -1,2 +1,2 @@
 #!/bin/sh
-exec python3 /home/m1000/.config/caelestia/lock-theme/manage.py "$@"
+exec python3 $HOME/.config/caelestia/lock-theme/manage.py "$@"

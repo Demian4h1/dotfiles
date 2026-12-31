@@ -1,0 +1,251 @@
+/* Ember Instrument styling for Sherlock (layered on top of the shipped base CSS). */
+:root {
+    --background: #141413;
+    --foreground: #3a2117;
+    --text: #ebe9e4;
+    --border: #363636;
+    --border-soft: #2a2825;
+    --tag-background: #3a2117;
+    --tag-color: #f3ddd2;
+    --error: #e46876;
+    --warning: #e3b56f;
+    --success: #9aad6b;
+    --text-active: #f3ddd2;
+    --foreground-soft: #a39e96;
+}
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Cantarell", sans-serif;
+}
+
+window:not(#backdrop) {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+#search-bar-holder {
+    border-bottom: 1px solid var(--border);
+    padding: 6px 8px 5px 8px;
+}
+
+#search-bar {
+    background: #0b0c0c;
+    border: 1px solid var(--border-soft);
+    border-radius: 5px;
+    min-height: 40px;
+    padding-left: 14px;
+    color: var(--text);
+    font-size: 15px;
+}
+
+#search-bar placeholder {
+    color: var(--foreground-soft);
+}
+
+#search-bar selection {
+    background: #df6124;
+    color: #0b0c0c;
+}
+
+#search-icon-holder {
+    color: var(--foreground-soft);
+}
+
+#category-type {
+    color: var(--foreground-soft);
+    opacity: 1;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 10px 20px 4px 20px;
+}
+
+.scrolled-window {
+    padding: 8px 8px 4px 8px;
+}
+
+scrollbar slider {
+    background: var(--border);
+    border-radius: 5px;
+}
+
+.tile {
+    min-height: 48px;
+    padding: 0px 8px;
+    margin-bottom: 4px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    transition: background-color 100ms ease, border-color 100ms ease;
+}
+
+.tile:hover {
+    background: #1d1c1a;
+    border-color: var(--border);
+}
+
+row:selected .tile,
+.tile.multi-active {
+    background: var(--foreground);
+    border: 1px solid #df6124;
+}
+
+.tile #title {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 500;
+}
+
+row:selected .tile #title,
+.tile:selected #title {
+    color: var(--text-active);
+}
+
+#launcher-type {
+    color: var(--foreground-soft);
+    opacity: 0.75;
+    font-size: 10px;
+}
+
+row:selected .tile #launcher-type,
+.tile:selected #launcher-type {
+    color: #d8b09a;
+    opacity: 1;
+}
+
+.tile .tag,
+row:selected .tile .tag,
+.tile:selected .tag,
+.tag {
+    font-size: 10px;
+    border-radius: 5px;
+    padding: 1px 6px;
+    color: var(--tag-color);
+    background: #2a2825;
+    border: 1px solid var(--border);
+    box-shadow: none;
+    margin-left: 6px;
+}
+
+.tile .tag-start,
+row:selected .tile .tag-start,
+.tile:selected .tag-start,
+.tag-start {
+    background: var(--tag-background);
+    border-color: #6b3a24;
+    color: var(--tag-color);
+}
+
+.tile .tag-end,
+row:selected .tile .tag-end,
+.tile:selected .tag-end,
+.tag-end {
+    background: #33261a;
+    border-color: #5a4028;
+    color: #e3b56f;
+}
+
+#shortcut-holder,
+row:selected .tile #shortcut-holder,
+.tile:selected #shortcut-holder {
+    margin-right: 16px;
+    padding: 4px 8px;
+    background: #1d1c1a;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    box-shadow: none;
+}
+
+row:selected .tile #shortcut-holder,
+.tile:selected #shortcut-holder {
+    background: #2a1a12;
+    border-color: #df6124;
+}
+
+#shortcut,
+#shortcut-modkey,
+#shortcut-holder label,
+row:selected .tile #shortcut-holder label,
+.tile:selected #shortcut-holder label {
+    background: transparent;
+    color: #df6124;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#shortcut-modkey {
+    font-size: 13px;
+}
+
+.status-bar {
+    background: #0b0c0c;
+    border-top: 1px solid var(--border);
+    padding: 4px 10px 4px 16px;
+}
+
+.status-bar label {
+    color: var(--foreground-soft);
+}
+
+.status-bar #shortcut-key,
+.status-bar #shortcut-modifier {
+    background: #1d1c1a;
+    color: #df6124;
+    margin: 2px;
+    padding: 1px 5px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.status-bar #shortcut-description {
+    font-size: 12px;
+    margin-right: 8px;
+}
+
+#context-menu {
+    min-width: 50px;
+    padding: 4px;
+    margin: 4px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+#context-menu row {
+    padding: 8px 12px;
+    border-radius: 5px;
+    color: var(--text);
+}
+
+#context-menu row:selected {
+    background: var(--foreground);
+    color: var(--text-active);
+}
+
+#context-menu label {
+    color: var(--text);
+    font-size: 13px;
+}
+
+#context-menu row:selected label {
+    color: var(--text-active);
+}
+
+.calc-tile {
+    background: #1d1c1a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+gridview child box {
+    background: #1d1c1a;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+}
+
+gridview child:selected box {
+    background: var(--foreground);
+    border-color: #df6124;
+}

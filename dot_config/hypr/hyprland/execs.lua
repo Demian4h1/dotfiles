@@ -1,5 +1,6 @@
 local vars = require("variables")
 local fn   = require("utils.functions")
+local home = os.getenv("HOME")
 
 hl.on("hyprland.start", function()
     -- Keyring and auth
@@ -30,6 +31,9 @@ hl.on("hyprland.start", function()
 
     -- Start shell
     hl.exec_cmd("caelestia shell -d")
+
+    -- Preload Sherlock's resident daemon for instant launcher opens
+    hl.exec_cmd("sleep 2 && " .. home .. "/.local/bin/desktop-launcher --warm")
 end)
 
 -- Resizer listeners

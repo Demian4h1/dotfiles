@@ -45,7 +45,8 @@ class WorkflowTests(unittest.TestCase):
                 patch.object(workflow.subprocess, 'Popen') as launch:
             workflow.dropdown()
         self.assertEqual(launch.call_count, 1)
-        self.assertIn('--app-id=desktop-dropdown', launch.call_args.args[0])
+        self.assertIn('--class=desktop-dropdown', launch.call_args.args[0])
+        self.assertEqual(launch.call_args.args[0][0], 'kitty')
         dispatch.assert_called_once()
 
     def test_unavailable_compositor_does_not_spawn_a_terminal(self):

@@ -12,18 +12,16 @@ import subprocess
 import sys
 import time
 
-from desktop_theme import atomic_write, write_files
-from desktop_workspaces import WorkspaceFeed
+from desktop_palette import atomic_write, write_files
 
 HOME = Path.home()
 MODULE = Path(__file__).resolve()
 CONFIG = HOME / '.config/waybar/config.jsonc'
 STYLE = HOME / '.config/waybar/style.css'
 STATE = HOME / '.local/state/caelestia/topbar'
-PREFERENCE = HOME / '.config/caelestia/themes/bar.json'
-FALLBACK = HOME / '.config/caelestia/themes/fallback-bar.json'
-SHELL_FILES = [HOME / '.config/caelestia/shell.json',
-               HOME / '.config/caelestia/presets/graphite-teal/shell.json']
+PREFERENCE = HOME / '.config/caelestia/desktop-tools/bar.json'
+FALLBACK = HOME / '.config/caelestia/desktop-tools/fallback-bar.json'
+SHELL_FILES = [HOME / '.config/caelestia/shell.json']
 
 
 def read_json(path, fallback=None):
@@ -174,9 +172,7 @@ def run():
 
         signal.signal(signal.SIGTERM, request_stop)
         signal.signal(signal.SIGINT, request_stop)
-        feed = WorkspaceFeed(hypr_json, lambda: child.terminate() if child is not None and child.poll() is None else None)
         try:
-            feed.start()
             with (STATE / 'waybar.log').open('a') as log:
                 child = subprocess.Popen(['/usr/bin/waybar', '-c', str(CONFIG), '-s', str(STYLE)],
                                          stdout=log, stderr=log)
@@ -186,8 +182,6 @@ def run():
             while time.monotonic() < deadline:
                 if stopping:
                     return
-                if feed.error:
-                    raise RuntimeError('Workspace status failed: ' + feed.error)
                 if child.poll() is not None:
                     raise RuntimeError('Waybar could not start; see ' + str(STATE / 'waybar.log'))
                 layers = hypr_json('layers')
@@ -205,14 +199,11 @@ def run():
             change_view(saved, hide=True)
             write_json(STATE / 'status.json', {'phase': 'running'})
             child.wait()
-            if feed.error:
-                raise RuntimeError('Workspace status failed: ' + feed.error)
             write_json(STATE / 'status.json', {'phase': 'stopped'})
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
             write_json(STATE / 'status.json', {'phase': 'error', 'message': str(error)})
             print(str(error), file=sys.stderr)
         finally:
-            feed.stop()
             if child is not None and child.poll() is None:
                 child.terminate()
                 try:
@@ -246,7 +237,7 @@ def start(*, reload=True):
         state = read_json(STATE / 'status.json', {})
         supervisor = read_json(STATE / 'supervisor.json')
         if state.get('phase') == 'running' and owned_process(supervisor, str(MODULE)):
-            print('Flat top bar started. Super+Shift+T opens desktop themes.')
+            print('Slate top bar started.')
             return
         if worker.poll() is not None:
             raise RuntimeError(state.get('message', 'Top bar could not start; see ' + str(STATE / 'supervisor.log')))

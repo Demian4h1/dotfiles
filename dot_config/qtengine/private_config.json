@@ -4,13 +4,13 @@
         "iconTheme": "Papirus-Dark",
         "style": "Darkly",
         "font": {
-            "family": "Noto Sans",
-            "size": 10,
+            "family": "Sans Serif",
+            "size": 12,
             "weight": -1
         },
         "fontFixed": {
-            "family": "JetBrainsMono Nerd Font",
-            "size": 11,
+            "family": "Monospace",
+            "size": 12,
             "weight": -1
         }
     },

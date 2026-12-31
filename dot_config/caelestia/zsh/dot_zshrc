@@ -1,0 +1,262 @@
+# Kitty's zsh: a self-contained lean prompt in the pocket-dots / Powerlevel10k
+# style. Prompt colours use ANSI indices 0-15 from Kitty's fixed Ember palette.
+
+[[ -o interactive ]] || return
+
+setopt no_beep autocd extended_glob interactive_comments prompt_subst
+setopt append_history share_history hist_ignore_dups hist_ignore_space hist_reduce_blanks
+setopt auto_pushd pushd_ignore_dups
+setopt menu_complete complete_in_word glob_complete
+
+autoload -Uz add-zsh-hook vcs_info compinit
+zmodload zsh/datetime 2>/dev/null
+zmodload zsh/parameter 2>/dev/null
+
+# History lives with the other user state, not in this dotfile directory.
+HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
+HISTSIZE=50000
+SAVEHIST=10000
+mkdir -p "${HISTFILE:h}"
+
+# Vendor plugins live beside this file so the dotfiles snapshot stays portable.
+ZSH_PLUGINS="${ZDOTDIR:-$HOME/.config/caelestia/zsh}/plugins"
+
+# Completion.
+mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompcache"
+autoload -Uz compinit
+compinit -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-${ZSH_VERSION}" -i 2>/dev/null || true
+zstyle ':completion:*' menu select
+zstyle ':completion:*' group-name ''
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*'
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompcache"
+zstyle ':completion:*:descriptions' format '%F{8}-- %d --%f'
+zstyle ':completion:*:messages' format '%F{8}-- %d --%f'
+zstyle ':completion:*:warnings' format '%F{8}-- no matches --%f'
+if [[ -n ${LS_COLORS:-} ]]; then
+  zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+fi
+
+# Line editing.
+bindkey -e
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search edit-command-line
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+zle -N edit-command-line
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^X^E' edit-command-line
+
+# Small set of aliases; the desktop's other shells remain untouched.
+alias ls='ls --color=auto'
+alias ll='ls -lah'
+alias la='ls -A'
+alias grep='grep --color=auto'
+alias cls='clear'
+
+# Git information through zsh's bundled vcs_info (no plugin manager needed).
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' check-for-changes true
+zstyle ':vcs_info:git:*' stagedstr '%F{3}●%f'
+zstyle ':vcs_info:git:*' unstagedstr '%F{3}●%f'
+zstyle ':vcs_info:git:*' formats ' %F{2} %b%f%F{3}%c%u%f'
+zstyle ':vcs_info:git:*' actionformats ' %F{3} %b|%a%f%F{3}%c%u%f'
+
+# --- lean prompt -----------------------------------------------------------
+# ANSI slots: 4 muted blue, 6 teal, 7 cream, 8 muted, 1 red, 2 green, 3 yellow.
+PROMPT_CHAR='%F{2}❯%f'
+ENV_PREFIX=''
+RPROMPT=''
+PROMPT='${ENV_PREFIX}%F{4}𒉭%f %F{6}%~%f${vcs_info_msg_0_} ${PROMPT_CHAR} '
+
+# Toolchain versions only change with the project or PATH; cache them per
+# directory so project prompts do not spawn three processes every prompt.
+typeset -gA _prompt_tool_versions
+_prompt_tool_version() {
+  local key="${1}:${PWD}:${commands[$1]:-}"
+  if [[ -z ${_prompt_tool_versions[$key]+set} ]]; then
+    _prompt_tool_versions[$key]=$("$1" --version 2>/dev/null)
+  fi
+  REPLY=${_prompt_tool_versions[$key]}
+}
+
+_prompt_preexec() {
+  _prompt_start_time=${EPOCHREALTIME:-0}
+}
+
+_prompt_precmd() {
+  local exit_status=$?
+  local -a right
+  local elapsed='' dur_text=''
+
+  # Left side: optional Python environment, then the Berserk glyph, path,
+  # git branch and the prompt character.
+  if [[ -n ${VIRTUAL_ENV:-} ]]; then
+    ENV_PREFIX="%F{2}%B(${VIRTUAL_ENV:t})%b%f "
+  elif [[ -n ${CONDA_DEFAULT_ENV:-} ]]; then
+    ENV_PREFIX="%F{2}%B(${CONDA_DEFAULT_ENV})%b%f "
+  else
+    ENV_PREFIX=''
+  fi
+  if (( exit_status != 0 )); then
+    PROMPT_CHAR='%F{1}❯%f'
+  else
+    PROMPT_CHAR='%F{2}❯%f'
+  fi
+
+  vcs_info
+
+  # Right side: error status, slow command duration, background jobs, direnv,
+  # Python/Rust/Go versions only in their projects, then the time.
+  if (( exit_status != 0 )); then
+    right+=("%F{1}✘ ${exit_status}%f")
+  fi
+  if [[ -n ${_prompt_start_time:-} && -n ${EPOCHREALTIME:-} ]]; then
+    elapsed=$(( EPOCHREALTIME - _prompt_start_time ))
+    _prompt_start_time=''
+    if (( elapsed >= 2 )); then
+      printf -v dur_text '%.0f' "$elapsed"
+      right+=("%F{8}${dur_text}s%f")
+    fi
+  fi
+  if (( ${#jobstates} > 0 )); then
+    right+=("%F{6}󰒋 ${#jobstates}%f")
+  fi
+  if [[ -n ${DIRENV_DIR:-} ]]; then
+    right+=("%F{3}direnv%f")
+  fi
+  local pyver=''
+  if [[ -n ${PYENV_VERSION:-} ]]; then
+    pyver=$PYENV_VERSION
+  elif [[ -r .python-version ]]; then
+    read -r pyver < .python-version
+  fi
+  if [[ -n $pyver ]]; then
+    right+=("%F{2}${pyver}%f")
+  fi
+  if [[ -f package.json || -d node_modules || -f .nvmrc ]] && (( $+commands[node] )); then
+    local nodever
+    _prompt_tool_version node
+    nodever=${REPLY#v}
+    [[ -n $nodever ]] && right+=("%F{2}${nodever}%f")
+  fi
+  if [[ -f Cargo.toml ]] && (( $+commands[rustc] )); then
+    local -a rustout
+    local rustver=''
+    _prompt_tool_version rustc
+    rustout=(${=REPLY})
+    rustver=${rustout[2]:-}
+    [[ -n $rustver ]] && right+=("%F{4}${rustver}%f")
+  fi
+  if [[ -f go.mod ]] && (( $+commands[go] )); then
+    local -a goout
+    local gover=''
+    _prompt_tool_version go
+    goout=(${=REPLY})
+    gover=${goout[3]:-}
+    gover=${gover#go}
+    [[ -n $gover ]] && right+=("%F{6}${gover}%f")
+  fi
+  right+=("%F{8}%D{%H:%M}%f")
+  RPROMPT="${(j: :)right}"
+  return 0
+}
+
+# Draw fastfetch at a size that fits the terminal: the animated mascot with the
+# full module list in normal/large Kitty windows, then a logo-free layout and
+# progressively fewer modules when the window is narrow, short, or not Kitty.
+_fastfetch_startup() {
+  local size rows cols
+  rows=0 cols=0
+  size=$(stty size < /dev/tty 2>/dev/null) || size=''
+  if [[ -n $size ]]; then
+    rows=${size%% *}
+    cols=${size##* }
+  fi
+  (( rows > 0 && cols > 0 )) || { rows=${LINES:-40}; cols=${COLUMNS:-80}; }
+
+  local -a args=()
+  local -a mascots=("${HOME}/.config/fastfetch/mascots"/*.gif(N))
+  if [[ -n ${KITTY_WINDOW_ID:-} && -n ${mascots[1]} && -r ${mascots[1]} ]] && (( cols >= 66 && rows >= 15 )); then
+    : # config.jsonc defaults: random animated mascot + full greeting + palette dots
+  elif (( cols >= 36 && rows >= 15 )); then
+    args+=(--logo none)
+  elif (( cols >= 36 && rows >= 12 )); then
+    args+=(--logo none --structure 'title:os:kernel:shell:terminal:packages:memory:break:colors')
+  elif (( cols >= 34 && rows >= 8 )); then
+    args+=(--logo none --structure 'title:os:kernel:shell:memory:break:colors')
+  elif (( cols >= 24 && rows >= 6 )); then
+    args+=(--logo none --structure 'title:os:shell:break:colors')
+  else
+    args+=(--logo none --structure 'title:os:break:colors')
+  fi
+  fastfetch "${args[@]}"
+}
+
+# Show fastfetch once in the first Kitty opened on the active workspace.
+fastfetch_ws_if_first() {
+  command -v fastfetch >/dev/null 2>&1 || return
+  command -v hyprctl >/dev/null 2>&1 || return
+  command -v jq >/dev/null 2>&1 || return
+  [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]] || return
+
+  local ws
+  ws=$(hyprctl activeworkspace -j 2>/dev/null | jq -r '.id' 2>/dev/null) || return
+  [[ -z "$ws" || "$ws" == "null" ]] && return
+
+  local kitty_pid="${KITTY_PID:-}"
+  if [[ -z "$kitty_pid" ]]; then
+    kitty_pid=$(ps -o ppid= -p $$ --no-headers 2>/dev/null | tr -d ' ') || return
+  fi
+  [[ -z "$kitty_pid" ]] && return
+
+  local others
+  others=$(hyprctl clients -j 2>/dev/null \
+    | jq --argjson ws "$ws" --argjson pid "$kitty_pid" '
+      [ .[]
+        | select(.class == "kitty" and .workspace.id == $ws and .pid != $pid)
+      ]
+      | length
+    ' 2>/dev/null) || return
+
+  if [[ "${others:-0}" -eq 0 ]]; then
+    _fastfetch_startup
+  fi
+}
+
+_prompt_precmd_fastfetch() {
+  if (( ! ${_fastfetch_checked:-0} )); then
+    _fastfetch_checked=1
+    fastfetch_ws_if_first
+  fi
+}
+
+add-zsh-hook preexec _prompt_preexec
+add-zsh-hook precmd _prompt_precmd
+add-zsh-hook precmd _prompt_precmd_fastfetch
+
+# Optional smart directory jumping, matching the rest of the desktop.
+if command -v zoxide >/dev/null 2>&1; then
+  eval "$(zoxide init zsh)"
+fi
+
+# Fuzzy finder bindings: Ctrl+R history, Ctrl+T files, Alt+C directory jump.
+if command -v fzf >/dev/null 2>&1; then
+  source <(fzf --zsh)
+fi
+
+# Load .envrc files (the prompt badge reflects DIRENV_DIR).
+if command -v direnv >/dev/null 2>&1; then
+  eval "$(direnv hook zsh)"
+fi
+
+# Inline suggestions from history, then syntax highlighting. The highlighter
+# must be sourced last so it wraps the ZLE widgets installed above.
+if [[ -r $ZSH_PLUGINS/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+  source "$ZSH_PLUGINS/zsh-autosuggestions/zsh-autosuggestions.zsh"
+fi
+if [[ -r $ZSH_PLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+  source "$ZSH_PLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+fi

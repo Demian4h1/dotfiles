@@ -9,9 +9,9 @@ Item {
     required property string timeText
     required property string dateText
     property string fontFamily: "Noto Sans"
-    property color accent: "#9bd0cc"
-    property color foreground: "#e6e8eb"
-    property color muted: "#a5adb6"
+    property color accent: "#df6124"
+    property color foreground: "#ebe9e4"
+    property color muted: "#a8a29a"
     property real uiScale: 1
     property real fieldWidth: 320 * uiScale
     property Component inputComponent

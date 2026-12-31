@@ -109,8 +109,10 @@ class SystemIndicatorTests(unittest.TestCase):
         self.assertIn('CPU: 25%', result['tooltip'])
         self.assertIn('RAM: 6.0 / 8.0 GiB (75%)', result['tooltip'])
         self.assertEqual(result['class'], 'normal')
-        self.assertNotIn('%', result['text'])
-        memory['MemAvailable'] = gib // 4
+        self.assertEqual(result['text'], '󰍛 75%')
+        memory['MemAvailable'] = gib
+        self.assertEqual(system.indicator((100, 50), (100, 50), memory)['class'], 'warning')
+        memory['MemAvailable'] = 0
         self.assertEqual(system.indicator((100, 50), (100, 50), memory)['class'], 'critical')
 
     def test_tooltip_includes_temperature_and_disk_when_available(self):
@@ -121,6 +123,9 @@ class SystemIndicatorTests(unittest.TestCase):
         result = system.indicator((100, 50), (200, 125), memory, 62.4, disk)
         self.assertIn('CPU temp: 62°C', result['tooltip'])
         self.assertIn('Disk: 40.0 / 100.0 GiB (40%)', result['tooltip'])
+        self.assertEqual(result['text'], '󰍛 50%  󰔏 62°')
+        self.assertEqual(system.indicator((100, 50), (200, 125), memory, 82.0, disk)['class'], 'warning')
+        self.assertEqual(system.indicator((100, 50), (200, 125), memory, 92.0, disk)['class'], 'critical')
 
     def test_cpu_guest_time_is_not_double_counted(self):
         with tempfile.TemporaryDirectory() as temporary:

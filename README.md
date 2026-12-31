@@ -1,112 +1,144 @@
 # Personal dotfiles
 
-Chezmoi source for the hand-authored Arch/Hyprland/Caelestia overlay on this
-machine. This is a curated configuration repo, not a full desktop installer.
+Chezmoi source for my Arch Linux + Hyprland + Caelestia desktop. It is meant
+for restoring my own setup on a new laptop or desktop, while still being a
+curated overlay rather than a from-scratch Arch installer.
 
-## Managed here
+Repository: <https://github.com/Demian4h1/dotfiles>
 
-- Shell handoff: `.bash_profile`, `.bashrc_custom`, `~/.config/fish`, `~/.config/environment.d`
+## What is managed here
+
+- Shell and terminal: `.bash_profile`, `.bashrc`, `.bashrc_custom`, `.zshrc`,
+  `~/.config/fish`, `~/.config/environment.d`, `~/.config/foot`,
+  `~/.config/kitty`, `~/.config/starship.toml`
 - Hyprland Lua config: `~/.config/hypr`
-- Caelestia user config, themes, preset, lock theme, and desktop tools:
-  `~/.config/caelestia`
-- Desktop tool implementations: `~/.local/share/caelestia/desktop-tools`
-- Neovim: `~/.config/nvim` (including `lazy-lock.json`). The standalone private
-  repo is https://github.com/Demian4h1/nvim; commit editor changes there first,
-  then run `chezmoi add ~/.config/nvim` to refresh this backup copy.
-- Terminal and prompt: `~/.config/foot`, `~/.config/starship.toml`
-- User scripts: `~/.local/bin` (only the hand-written wrappers)
-- Desktop integration: GTK/Qt/fontconfig/fuzzel/gammastep/MIME defaults,
-  custom `.desktop` entries
-- Git: `~/.gitconfig`
+- Caelestia: `~/.config/caelestia` (user config, Ember mode, lock theme,
+  wallpaper picker, desktop tools, zsh prompt, `lockwall.jpg`)
+- Caelestia desktop tools: `~/.local/share/caelestia/desktop-tools`
+- Top bar: `~/.config/waybar` (HANCORE V2.9e based layout, managed directly)
+- Launcher and desktop integration: `~/.config/sherlock`, custom desktop
+  entries, GTK 2/3/4 overrides, Qtengine, Fuzzel, Gammastep, MIME defaults
+- Login screen theme: `~/.config/sddm` (installed to `/usr/share/sddm/themes`)
+- Utilities and look: `~/.config/btop`, `~/.config/fastfetch`, Firefox theme
+  config, UI fonts (`Inter`, `Space Grotesk`), terminal colors
+- Neovim: `~/.config/nvim` (including `lazy-lock.json`). The standalone repo is
+  <https://github.com/Demian4h1/nvim>; commit editor changes there first, then
+  run `chezmoi re-add ~/.config/nvim` to refresh this copy.
+- User scripts: `~/.local/bin` and `~/.local/share/applications`
+- Git: `~/.gitconfig` template
 
-## Vendor-managed, intentionally not here
+## Not stored in git
 
-- Caelestia shell install: `/etc/xdg/quickshell/caelestia`,
-  `~/.config/quickshell`, `~/.config/caelestia/shell-root`
-- ML4W: `~/.mydotfiles`, `~/.config/bashrc`, `~/.config/waybar`,
-  `~/.config/kitty`
-- GTK 3/4, `qt6ct`, and `xsettingsd`: symlinks into ML4W or the generated
-  Wallbash GTK theme; snapshots live in `~/Projects/desktop-dotfiles`
-- `~/.local/share/caelestia/lock-theme-shell` — rebuilt by
-  `desktop-lock-style apply`
-- Browser profiles, wallpapers, caches, generated Caelestia state
-  (`themes/current.json`, `themes/terminal.json`, `themes/bar.json`,
-  `~/.local/state/caelestia`)
+- Wallpapers (`~/Pictures/Wallpapers`) — copy these separately
+- Browser profiles, project files, credentials, caches, and generated state
+  under `~/.local/state/caelestia`
+- The generated lock shell at `~/.local/share/caelestia/lock-theme-shell`
+  (rebuild with `desktop-lock-style apply`)
+- Extra fonts beyond the UI fonts, and personal documents/app data
+- `~/Projects/desktop-dotfiles`, an older desktop snapshot kept as an archive
 
-`~/Projects/desktop-dotfiles` is an older, broader snapshot of this desktop.
-This repo is the live overlay; keep the snapshot as an archive or retire it once
-this repo is verified.
+## Fresh machine install
 
-## Installation
-
-These dotfiles are an overlay for an existing Arch Linux + Hyprland + Caelestia
-setup. They do not install Hyprland, the Caelestia shell, or the ML4W base
-configuration for you.
-
-### Quick install
+Assumptions: a working Arch Linux installation with networking, `sudo` for the
+user, and a graphical session will be started through SDDM. The script does not
+partition disks or install the base system.
 
 ```sh
-sudo pacman -S --needed chezmoi git curl
+sudo pacman -S --needed git curl chezmoi
 git clone https://github.com/Demian4h1/dotfiles.git ~/dotfiles
 ~/dotfiles/scripts/install.sh
 ```
 
-`install.sh` initializes Chezmoi with `~/dotfiles` as its source and applies
-the configuration. After that, plain `chezmoi` commands work from anywhere.
+`install.sh` does the following:
 
-To also install the package manifest before applying, review
-[`packages/README.md`](packages/README.md) first, then run:
+1. Installs the package manifest from `packages/` (official repos, then AUR via
+   `yay`/`paru`; it bootstraps `yay` first if neither helper exists).
+2. Installs the standalone Sherlock launcher binary.
+3. Initializes Chezmoi with `~/dotfiles` as its source and applies the dotfiles.
+4. Rebuilds the font cache and installs/enables the custom SDDM theme.
+
+The package manifest is a snapshot of my machine and includes apps beyond the
+visual setup. To restore only the appearance on an existing Arch desktop, use:
 
 ```sh
-~/dotfiles/scripts/install.sh --packages
+~/dotfiles/scripts/install.sh --config-only
 ```
 
-The manifest is a snapshot of this machine and includes packages you may not
-want, so the default is to apply only the configuration.
+Other flags: `--no-sddm`, `--no-sherlock`.
 
-### Manual install
+### First login
+
+After rebooting and signing into Hyprland:
 
 ```sh
-sudo pacman -S --needed chezmoi git curl
+desktop-lock-style apply
+```
+
+This builds and selects the custom Caelestia lock layout. Copy wallpapers into
+`~/Pictures/Wallpapers/Best/` (the picker falls back to
+`~/Pictures/Wallpapers/`). Wallpapers are intentionally excluded from git.
+
+If the top bar is not visible, start it once:
+
+```sh
+desktop-bar start
+```
+
+### Hardware note
+
+The package list was generated from this machine and includes Intel GPU/CPU
+packages (`intel-ucode`, `intel-media-driver`, `libva-intel-driver`,
+`vulkan-intel`). On an AMD or NVIDIA machine, edit
+`packages/pacman-repo-explicit.txt` before running the full install, or use
+`--config-only` and install the matching drivers yourself.
+
+### Manual config-only install
+
+```sh
 git clone https://github.com/Demian4h1/dotfiles.git ~/dotfiles
 chezmoi --source ~/dotfiles init
-chezmoi --source ~/dotfiles diff   # review changes before applying
+chezmoi --source ~/dotfiles diff
 chezmoi --source ~/dotfiles apply
 ```
 
-Then install the optional helper tools you want:
+## Updating this repo
+
+After changing a live config file, bring the change back into the source:
 
 ```sh
-~/dotfiles/scripts/install-delta.sh   # delta pager for git
-```
-
-Finally, log out and sign back into Hyprland so session-level changes take
-effect.
-
-### Updating
-
-```sh
-git -C ~/dotfiles pull
+chezmoi status
+chezmoi re-add
 chezmoi diff
 chezmoi apply
+git -C ~/dotfiles add -A
+git -C ~/dotfiles commit -m "Update desktop config"
+git -C ~/dotfiles push
 ```
 
-## Daily use
+`chezmoi re-add` updates managed files from their live versions in `$HOME`.
+To edit from the source side instead:
 
 ```sh
 chezmoi edit ~/.config/hypr/variables.lua
 chezmoi diff
 chezmoi apply
-chezmoi cd          # open the source repo
 ```
 
-Commit and push from `chezmoi cd`.
+## Daily commands
+
+```sh
+chezmoi status
+chezmoi diff
+chezmoi re-add
+chezmoi apply
+```
 
 ## Shell
 
-Interactive bash sessions exec fish, so terminals and SSH logins agree even
-though the passwd entry still uses bash. The login shell cannot be changed here
-because `chsh` requires the account password. To finish the migration:
+Interactive bash hands off to fish via `~/.bashrc_custom`, so terminals and SSH
+logins agree even though the passwd entry may still use bash. Kitty uses the
+self-contained zsh setup in `~/.config/caelestia/zsh` with `ZDOTDIR`. To make
+fish the login shell:
 
 ```sh
 chsh -s /usr/bin/fish
@@ -114,15 +146,30 @@ chsh -s /usr/bin/fish
 
 Then log out and back in, and verify with `getent passwd "$USER"`.
 
-`~/.config/environment.d/95-terminal.conf` pins `TERMINAL=foot`; the older
-`90-dms.conf` still says kitty, and the later file wins.
+`~/.config/environment.d/95-terminal.conf` pins `TERMINAL=kitty`.
+
+## Top bar and desktop tools
+
+The top bar is started by `desktop-bar` from `hypr-user.lua`; its config lives
+in `~/.config/waybar` and its implementation in
+`~/.local/share/caelestia/desktop-tools/desktop_bar.py`.
+
+```sh
+desktop-bar start
+desktop-bar stop
+desktop-bar status
+desktop-bar disable
+desktop-bar enable
+```
+
+The full desktop-tools documentation is in
+`~/.config/caelestia/desktop-tools/README.md` (tracked in this repo).
 
 ## Night light
 
-Gammastep uses the Wayland backend, 6500K during the day, and 3500K at night.
-`~/.config/gammastep/config.ini` sets Ulaanbaatar's coordinates (47.90, 106.88)
-with the manual location provider, so scheduling does not depend on GeoClue.
-Hyprland starts it at login. Start it for the current session with:
+Gammastep uses the Wayland backend, 6500K during the day, and 3500K at night,
+with Ulaanbaatar coordinates in `~/.config/gammastep/config.ini`. Hyprland starts
+it at login. Start it for the current session with:
 
 ```sh
 systemctl --user start gammastep
@@ -130,23 +177,14 @@ systemctl --user start gammastep
 
 `gammastep -p` prints the scheduled temperature without changing the display.
 
-## Waybar
-
-The live `~/.config/waybar` is a symlink into the ML4W tree. `assets/waybar`
-is a full snapshot of that directory:
-
-```sh
-~/dotfiles/scripts/snapshot-waybar.sh   # refresh snapshot
-~/dotfiles/scripts/restore-waybar.sh    # replace the symlink with a real dir
-```
-
-The restore script backs up the current directory before replacing it, so a
-custom Waybar layout survives an ML4W update.
-
 ## Git diffs
 
 `delta` is installed at `~/.local/bin/delta` and wired into `~/.gitconfig`.
-Reinstall it on a new machine with `scripts/install-delta.sh`.
+Reinstall it on a new machine with:
+
+```sh
+~/dotfiles/scripts/install-delta.sh
+```
 
 ## Security
 

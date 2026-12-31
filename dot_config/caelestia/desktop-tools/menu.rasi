@@ -1,17 +1,18 @@
 configuration {
-    font: "Noto Sans 10";
+    font: "Inter 10";
     show-icons: false;
     matching: "fuzzy";
     cycle: true;
 }
 * {
-    background: #111315;
-    panel: #1a1d21;
-    foreground: #e6e8eb;
-    muted: #a5adb6;
-    accent: #9bd0cc;
-    selection: #263c3a;
-    outline: #383f47;
+    background: #0b0c0c;
+    panel: #141413;
+    foreground: #ebe9e4;
+    muted: #a39e96;
+    accent: #df6124;
+    selection: #3a2117;
+    on-selection: #f3ddd2;
+    outline: #363636;
     background-color: transparent;
     text-color: @foreground;
     border-color: @outline;
@@ -22,19 +23,21 @@ window {
     anchor: center;
     background-color: @background;
     border: 1px;
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 0px;
 }
 mainbox {
     children: [ inputbar, listview, message ];
-    padding: 14px;
-    spacing: 10px;
+    padding: 16px;
+    spacing: 12px;
 }
 inputbar {
     children: [ prompt, entry ];
     background-color: @panel;
-    border-radius: 8px;
-    padding: 11px 12px;
+    border: 1px;
+    border-color: @outline;
+    border-radius: 5px;
+    padding: 12px 14px;
     spacing: 12px;
 }
 prompt { text-color: @accent; }
@@ -44,10 +47,15 @@ listview {
     columns: 1;
     fixed-height: false;
     scrollbar: false;
-    spacing: 3px;
+    spacing: 2px;
 }
-element { padding: 9px 10px; border-radius: 6px; }
-element selected.normal { background-color: @selection; }
-element-text { vertical-align: 0.5; }
+element {
+    padding: 10px 12px;
+    border-radius: 5px;
+}
+element normal.normal { background-color: transparent; }
+element selected.normal { background-color: @selection; text-color: @on-selection; }
+element-text { vertical-align: 0.5; text-color: @foreground; }
+element-text selected.normal { text-color: @on-selection; }
 message { padding: 2px 4px; }
 textbox { text-color: @muted; }

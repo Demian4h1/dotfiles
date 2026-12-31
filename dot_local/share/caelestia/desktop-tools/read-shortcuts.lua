@@ -25,7 +25,7 @@ for key in source:gmatch('"([^"]+)"') do
     end
 end
 local custom = dofile(home .. "/.config/caelestia/desktop-tools/bindings.lua")
-for _, name in ipairs({ "workflow-bindings.lua", "theme-bindings.lua" }) do
+for _, name in ipairs({ "workflow-bindings.lua", "wallpaper-bindings.lua" }) do
     local path = home .. "/.config/caelestia/desktop-tools/" .. name
     local file = io.open(path, "r")
     if file then
