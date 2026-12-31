@@ -37,22 +37,58 @@ machine. This is a curated configuration repo, not a full desktop installer.
 This repo is the live overlay; keep the snapshot as an archive or retire it once
 this repo is verified.
 
-## Bootstrap
+## Installation
+
+These dotfiles are an overlay for an existing Arch Linux + Hyprland + Caelestia
+setup. They do not install Hyprland, the Caelestia shell, or the ML4W base
+configuration for you.
+
+### Quick install
 
 ```sh
 sudo pacman -S --needed chezmoi git curl
-git clone git@github.com:Demian4h1/dotfiles.git ~/dotfiles
+git clone https://github.com/Demian4h1/dotfiles.git ~/dotfiles
+~/dotfiles/scripts/install.sh
+```
+
+`install.sh` initializes Chezmoi with `~/dotfiles` as its source and applies
+the configuration. After that, plain `chezmoi` commands work from anywhere.
+
+To also install the package manifest before applying, review
+[`packages/README.md`](packages/README.md) first, then run:
+
+```sh
+~/dotfiles/scripts/install.sh --packages
+```
+
+The manifest is a snapshot of this machine and includes packages you may not
+want, so the default is to apply only the configuration.
+
+### Manual install
+
+```sh
+sudo pacman -S --needed chezmoi git curl
+git clone https://github.com/Demian4h1/dotfiles.git ~/dotfiles
 chezmoi --source ~/dotfiles init
+chezmoi --source ~/dotfiles diff   # review changes before applying
 chezmoi --source ~/dotfiles apply
 ```
 
-After the first apply, `~/.config/chezmoi/chezmoi.toml` points at `~/dotfiles`,
-so plain `chezmoi` commands work.
-
-Install packages from `packages/` (see `packages/README.md`), then:
+Then install the optional helper tools you want:
 
 ```sh
-~/dotfiles/scripts/install-delta.sh
+~/dotfiles/scripts/install-delta.sh   # delta pager for git
+```
+
+Finally, log out and sign back into Hyprland so session-level changes take
+effect.
+
+### Updating
+
+```sh
+git -C ~/dotfiles pull
+chezmoi diff
+chezmoi apply
 ```
 
 ## Daily use
@@ -115,4 +151,5 @@ Reinstall it on a new machine with `scripts/install-delta.sh`.
 ## Security
 
 No tokens or passwords are stored here. `.gitconfig` uses the `gh` credential
-helper. Keep this repository private.
+helper when available. Review `chezmoi diff` before applying this overlay to an
+existing machine.
